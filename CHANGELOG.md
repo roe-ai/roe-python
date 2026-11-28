@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.26
+
+Built from roe-main release `1-1-8`.
+
+### Added
+
+- `client.agents.agents_jobs_list` now accepts optional query parameters `group_id` and `grouped`, so you can filter or request grouped job listings through the existing jobs list operation.
+- Added `JobGroupSummary` and `KindEnum` under `roe._generated.models`, and `ListAgentJob` now includes the `group` field as `JobGroupSummary | None` when reading job list results.
+
 ## 1.1.25
 
 Built from roe-main release `1-1-7`.

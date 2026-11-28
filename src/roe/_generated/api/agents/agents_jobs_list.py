@@ -26,6 +26,8 @@ def _get_kwargs(
     created_from: datetime.datetime | Unset = UNSET,
     created_to: datetime.datetime | Unset = UNSET,
     exclude_metadata: str | Unset = UNSET,
+    group_id: UUID | Unset = UNSET,
+    grouped: bool | Unset = UNSET,
     job_id: str | Unset = UNSET,
     job_inputs: str | Unset = UNSET,
     limit: int | Unset = 100000,
@@ -59,6 +61,13 @@ def _get_kwargs(
     params["created_to"] = json_created_to
 
     params["exclude_metadata"] = exclude_metadata
+
+    json_group_id: str | Unset = UNSET
+    if not isinstance(group_id, Unset):
+        json_group_id = str(group_id)
+    params["group_id"] = json_group_id
+
+    params["grouped"] = grouped
 
     params["job_id"] = job_id
 
@@ -165,6 +174,8 @@ def sync_detailed(
     created_from: datetime.datetime | Unset = UNSET,
     created_to: datetime.datetime | Unset = UNSET,
     exclude_metadata: str | Unset = UNSET,
+    group_id: UUID | Unset = UNSET,
+    grouped: bool | Unset = UNSET,
     job_id: str | Unset = UNSET,
     job_inputs: str | Unset = UNSET,
     limit: int | Unset = 100000,
@@ -190,6 +201,8 @@ def sync_detailed(
         created_from (datetime.datetime | Unset):
         created_to (datetime.datetime | Unset):
         exclude_metadata (str | Unset):
+        group_id (UUID | Unset):
+        grouped (bool | Unset):
         job_id (str | Unset):
         job_inputs (str | Unset):
         limit (int | Unset):  Default: 100000.
@@ -219,6 +232,8 @@ def sync_detailed(
 created_from=created_from,
 created_to=created_to,
 exclude_metadata=exclude_metadata,
+group_id=group_id,
+grouped=grouped,
 job_id=job_id,
 job_inputs=job_inputs,
 limit=limit,
@@ -249,6 +264,8 @@ def sync(
     created_from: datetime.datetime | Unset = UNSET,
     created_to: datetime.datetime | Unset = UNSET,
     exclude_metadata: str | Unset = UNSET,
+    group_id: UUID | Unset = UNSET,
+    grouped: bool | Unset = UNSET,
     job_id: str | Unset = UNSET,
     job_inputs: str | Unset = UNSET,
     limit: int | Unset = 100000,
@@ -274,6 +291,8 @@ def sync(
         created_from (datetime.datetime | Unset):
         created_to (datetime.datetime | Unset):
         exclude_metadata (str | Unset):
+        group_id (UUID | Unset):
+        grouped (bool | Unset):
         job_id (str | Unset):
         job_inputs (str | Unset):
         limit (int | Unset):  Default: 100000.
@@ -304,6 +323,8 @@ client=client,
 created_from=created_from,
 created_to=created_to,
 exclude_metadata=exclude_metadata,
+group_id=group_id,
+grouped=grouped,
 job_id=job_id,
 job_inputs=job_inputs,
 limit=limit,
@@ -328,6 +349,8 @@ async def asyncio_detailed(
     created_from: datetime.datetime | Unset = UNSET,
     created_to: datetime.datetime | Unset = UNSET,
     exclude_metadata: str | Unset = UNSET,
+    group_id: UUID | Unset = UNSET,
+    grouped: bool | Unset = UNSET,
     job_id: str | Unset = UNSET,
     job_inputs: str | Unset = UNSET,
     limit: int | Unset = 100000,
@@ -353,6 +376,8 @@ async def asyncio_detailed(
         created_from (datetime.datetime | Unset):
         created_to (datetime.datetime | Unset):
         exclude_metadata (str | Unset):
+        group_id (UUID | Unset):
+        grouped (bool | Unset):
         job_id (str | Unset):
         job_inputs (str | Unset):
         limit (int | Unset):  Default: 100000.
@@ -382,6 +407,8 @@ async def asyncio_detailed(
 created_from=created_from,
 created_to=created_to,
 exclude_metadata=exclude_metadata,
+group_id=group_id,
+grouped=grouped,
 job_id=job_id,
 job_inputs=job_inputs,
 limit=limit,
@@ -412,6 +439,8 @@ async def asyncio(
     created_from: datetime.datetime | Unset = UNSET,
     created_to: datetime.datetime | Unset = UNSET,
     exclude_metadata: str | Unset = UNSET,
+    group_id: UUID | Unset = UNSET,
+    grouped: bool | Unset = UNSET,
     job_id: str | Unset = UNSET,
     job_inputs: str | Unset = UNSET,
     limit: int | Unset = 100000,
@@ -437,6 +466,8 @@ async def asyncio(
         created_from (datetime.datetime | Unset):
         created_to (datetime.datetime | Unset):
         exclude_metadata (str | Unset):
+        group_id (UUID | Unset):
+        grouped (bool | Unset):
         job_id (str | Unset):
         job_inputs (str | Unset):
         limit (int | Unset):  Default: 100000.
@@ -467,6 +498,8 @@ client=client,
 created_from=created_from,
 created_to=created_to,
 exclude_metadata=exclude_metadata,
+group_id=group_id,
+grouped=grouped,
 job_id=job_id,
 job_inputs=job_inputs,
 limit=limit,
