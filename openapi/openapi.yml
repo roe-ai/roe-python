@@ -552,6 +552,18 @@ paths:
         schema:
           type: string
       - in: query
+        name: group_id
+        schema:
+          type: string
+          format: uuid
+        description: Only this group's jobs (a workflow run or a support conversation).
+      - in: query
+        name: grouped
+        schema:
+          type: boolean
+        description: 'One row per job group: a group''s newest job for this agent
+          stands in for its other jobs. Jobs outside a group are listed as usual.'
+      - in: query
         name: job_id
         schema:
           type: string
@@ -6809,6 +6821,82 @@ components:
       required:
       - key
       type: object
+    JobGroupSummary:
+      type: object
+      description: The jobs of one workflow run or one support conversation, as one
+        row.
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Pass as `group_id` to list the group's jobs
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/KindEnum'
+          description: |-
+            What the group is: a workflow run or a support conversation
+
+            * `workflow_run` - workflow_run
+            * `conversation` - conversation
+        label:
+          type: string
+          description: 'The workflow and short run ID ("Customer review · Run 7c2e91"),
+            or the channel and ticket number ("Zendesk #4567")'
+        job_count:
+          type: integer
+          description: The group's jobs for this job's agent
+        failed_count:
+          type: integer
+          description: How many of those jobs failed
+        status_code:
+          type:
+          - integer
+          - 'null'
+          description: A workflow run's status code
+        phase:
+          type:
+          - string
+          - 'null'
+          description: 'A conversation''s phase: conversation, investigation_triggered,
+            actioned or auto_closed'
+        workflow_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        workflow_name:
+          type:
+          - string
+          - 'null'
+        run_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        session_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        support_agent_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: The support agent whose conversation it is
+      required:
+      - failed_count
+      - id
+      - job_count
+      - kind
+      - label
+      - phase
+      - run_id
+      - session_id
+      - status_code
+      - support_agent_id
+      - workflow_id
+      - workflow_name
     JobInput:
       type: object
       description: Serializer for individual job input data
@@ -6833,6 +6921,14 @@ components:
       - description
       - key
       - value
+    KindEnum:
+      enum:
+      - workflow_run
+      - conversation
+      type: string
+      description: |-
+        * `workflow_run` - workflow_run
+        * `conversation` - conversation
     LifecycleEnum:
       enum:
       - active
@@ -6920,6 +7016,13 @@ components:
           - $ref: '#/components/schemas/UserInfo'
           - type: 'null'
           readOnly: true
+        group:
+          oneOf:
+          - $ref: '#/components/schemas/JobGroupSummary'
+          - type: 'null'
+          readOnly: true
+          description: The workflow run or support conversation this job belongs to,
+            if any
       required:
       - agent_version_id
       - agent_version_name
@@ -6928,6 +7031,7 @@ components:
       - duration_ms
       - evaluation
       - feedback_review
+      - group
       - id
       - last_updated_at
       - review_state

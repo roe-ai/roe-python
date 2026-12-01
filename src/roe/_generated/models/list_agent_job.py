@@ -18,6 +18,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.agent_job_evaluation import AgentJobEvaluation
   from ..models.agent_job_feedback_nested import AgentJobFeedbackNested
+  from ..models.job_group_summary import JobGroupSummary
   from ..models.job_input import JobInput
   from ..models.list_agent_job_metadata import ListAgentJobMetadata
   from ..models.public_agent_job_status_event import PublicAgentJobStatusEvent
@@ -53,6 +54,7 @@ class ListAgentJob:
                 * `agreed` - Agreed
                 * `disagreed` - Disagreed
             creator (None | UserInfo):
+            group (JobGroupSummary | None): The workflow run or support conversation this job belongs to, if any
             job_inputs (list[JobInput] | Unset): List of input data provided to the agent job
             metadata (ListAgentJobMetadata | Unset): Key-value pairs of metadata associated with the job
      """
@@ -70,6 +72,7 @@ class ListAgentJob:
     feedback_review: AgentJobFeedbackNested | None
     review_state: ReviewStateEnum
     creator: None | UserInfo
+    group: JobGroupSummary | None
     job_inputs: list[JobInput] | Unset = UNSET
     metadata: ListAgentJobMetadata | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -81,6 +84,7 @@ class ListAgentJob:
     def to_dict(self) -> dict[str, Any]:
         from ..models.agent_job_evaluation import AgentJobEvaluation
         from ..models.agent_job_feedback_nested import AgentJobFeedbackNested
+        from ..models.job_group_summary import JobGroupSummary
         from ..models.job_input import JobInput
         from ..models.list_agent_job_metadata import ListAgentJobMetadata
         from ..models.public_agent_job_status_event import PublicAgentJobStatusEvent
@@ -134,6 +138,12 @@ class ListAgentJob:
         else:
             creator = self.creator
 
+        group: dict[str, Any] | None
+        if isinstance(self.group, JobGroupSummary):
+            group = self.group.to_dict()
+        else:
+            group = self.group
+
         job_inputs: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.job_inputs, Unset):
             job_inputs = []
@@ -164,6 +174,7 @@ class ListAgentJob:
             "feedback_review": feedback_review,
             "review_state": review_state,
             "creator": creator,
+            "group": group,
         })
         if job_inputs is not UNSET:
             field_dict["job_inputs"] = job_inputs
@@ -178,6 +189,7 @@ class ListAgentJob:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.agent_job_evaluation import AgentJobEvaluation
         from ..models.agent_job_feedback_nested import AgentJobFeedbackNested
+        from ..models.job_group_summary import JobGroupSummary
         from ..models.job_input import JobInput
         from ..models.list_agent_job_metadata import ListAgentJobMetadata
         from ..models.public_agent_job_status_event import PublicAgentJobStatusEvent
@@ -305,6 +317,24 @@ class ListAgentJob:
         creator = _parse_creator(d.pop("creator"))
 
 
+        def _parse_group(data: object) -> JobGroupSummary | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                group_type_0 = JobGroupSummary.from_dict(data)
+
+
+
+                return group_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(JobGroupSummary | None, data)
+
+        group = _parse_group(d.pop("group"))
+
+
         _job_inputs = d.pop("job_inputs", UNSET)
         job_inputs: list[JobInput] | Unset = UNSET
         if _job_inputs is not UNSET:
@@ -341,6 +371,7 @@ class ListAgentJob:
             feedback_review=feedback_review,
             review_state=review_state,
             creator=creator,
+            group=group,
             job_inputs=job_inputs,
             metadata=metadata,
         )

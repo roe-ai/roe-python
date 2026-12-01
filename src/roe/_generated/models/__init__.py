@@ -111,7 +111,9 @@ from .generate_skill_set_version_response import GenerateSkillSetVersionResponse
 from .health_enum import HealthEnum
 from .if_block import IfBlock
 from .input_field import InputField
+from .job_group_summary import JobGroupSummary
 from .job_input import JobInput
+from .kind_enum import KindEnum
 from .lifecycle_enum import LifecycleEnum
 from .list_agent_job import ListAgentJob
 from .list_agent_job_metadata import ListAgentJobMetadata
@@ -352,7 +354,9 @@ __all__ = (
     "HealthEnum",
     "IfBlock",
     "InputField",
+    "JobGroupSummary",
     "JobInput",
+    "KindEnum",
     "LifecycleEnum",
     "ListAgentJob",
     "ListAgentJobMetadata",
