@@ -36,6 +36,8 @@ def _connection_json() -> dict[str, object]:
         "last_verified_at": None,
         "credentials_expire_at": None,
         "account_label": "",
+        "vendor_name": "Salesforce",
+        "vendor_logo_url": "",
     }
 
 
