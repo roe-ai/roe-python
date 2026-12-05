@@ -11,6 +11,7 @@ from uuid import UUID
 from roe._generated.api.workflows import (
     workflows_create,
     workflows_destroy,
+    workflows_duplicate_create,
     workflows_list,
     workflows_partial_update,
     workflows_retrieve,
@@ -132,6 +133,19 @@ class WorkflowsAPI:
             organization_id=self._org_id,
         )
         return None
+
+    def duplicate(
+        self,
+        workflow_id: str,
+    ) -> WorkflowDetail:
+        """Create a copy of a workflow from its current version."""
+        response = request_raw(
+            self._raw,
+            workflows_duplicate_create,
+            workflow_id,
+            organization_id=self._org_id,
+        )
+        return WorkflowDetail.from_dict(response.json())
 
     def list_versions(
         self,

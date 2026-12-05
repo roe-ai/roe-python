@@ -52,6 +52,8 @@ class ConnectionList:
             last_verified_at (datetime.datetime | None):
             credentials_expire_at (datetime.datetime | None):
             account_label (str):
+            vendor_name (str):
+            vendor_logo_url (str):
             setup_count (int): How many setups agents can attach from this connection.
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
@@ -77,6 +79,8 @@ class ConnectionList:
     last_verified_at: datetime.datetime | None
     credentials_expire_at: datetime.datetime | None
     account_label: str
+    vendor_name: str
+    vendor_logo_url: str
     setup_count: int
     created_at: datetime.datetime
     updated_at: datetime.datetime
@@ -128,6 +132,10 @@ class ConnectionList:
 
         account_label = self.account_label
 
+        vendor_name = self.vendor_name
+
+        vendor_logo_url = self.vendor_logo_url
+
         setup_count = self.setup_count
 
         created_at = self.created_at.isoformat()
@@ -165,6 +173,8 @@ class ConnectionList:
             "last_verified_at": last_verified_at,
             "credentials_expire_at": credentials_expire_at,
             "account_label": account_label,
+            "vendor_name": vendor_name,
+            "vendor_logo_url": vendor_logo_url,
             "setup_count": setup_count,
             "created_at": created_at,
             "updated_at": updated_at,
@@ -268,6 +278,10 @@ class ConnectionList:
 
         account_label = d.pop("account_label")
 
+        vendor_name = d.pop("vendor_name")
+
+        vendor_logo_url = d.pop("vendor_logo_url")
+
         setup_count = d.pop("setup_count")
 
         created_at = isoparse(d.pop("created_at"))
@@ -318,6 +332,8 @@ class ConnectionList:
             last_verified_at=last_verified_at,
             credentials_expire_at=credentials_expire_at,
             account_label=account_label,
+            vendor_name=vendor_name,
+            vendor_logo_url=vendor_logo_url,
             setup_count=setup_count,
             created_at=created_at,
             updated_at=updated_at,

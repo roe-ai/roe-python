@@ -231,6 +231,9 @@ from .workflow_version_detail import WorkflowVersionDetail
 from .workflows_create_response_400_type_0 import WorkflowsCreateResponse400Type0
 from .workflows_create_response_400_type_1 import WorkflowsCreateResponse400Type1
 from .workflows_create_response_400_type_1_errors_item import WorkflowsCreateResponse400Type1ErrorsItem
+from .workflows_duplicate_create_response_400_type_0 import WorkflowsDuplicateCreateResponse400Type0
+from .workflows_duplicate_create_response_400_type_1 import WorkflowsDuplicateCreateResponse400Type1
+from .workflows_duplicate_create_response_400_type_1_errors_item import WorkflowsDuplicateCreateResponse400Type1ErrorsItem
 from .workflows_partial_update_response_400_type_0 import WorkflowsPartialUpdateResponse400Type0
 from .workflows_partial_update_response_400_type_1 import WorkflowsPartialUpdateResponse400Type1
 from .workflows_partial_update_response_400_type_1_errors_item import WorkflowsPartialUpdateResponse400Type1ErrorsItem
@@ -471,6 +474,9 @@ __all__ = (
     "WorkflowsCreateResponse400Type0",
     "WorkflowsCreateResponse400Type1",
     "WorkflowsCreateResponse400Type1ErrorsItem",
+    "WorkflowsDuplicateCreateResponse400Type0",
+    "WorkflowsDuplicateCreateResponse400Type1",
+    "WorkflowsDuplicateCreateResponse400Type1ErrorsItem",
     "WorkflowsPartialUpdateResponse400Type0",
     "WorkflowsPartialUpdateResponse400Type1",
     "WorkflowsPartialUpdateResponse400Type1ErrorsItem",

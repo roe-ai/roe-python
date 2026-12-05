@@ -1501,6 +1501,20 @@ apis:
         wire_name: workflow_id
         annotation: str
     - kind: body
+      method_name: duplicate
+      docstring: Create a copy of a workflow from its current version.
+      method: POST
+      path: /v1/workflows/{workflow_id}/duplicate/
+      endpoint_module: roe._generated.api.workflows.workflows_duplicate_create
+      return_type: WorkflowDetail
+      return_import: roe._generated.models.workflow_detail.WorkflowDetail
+      inject_organization_id: true
+      parameters:
+      - name: workflow_id
+        location: path
+        wire_name: workflow_id
+        annotation: str
+    - kind: body
       method_name: list_versions
       docstring: List versions of a workflow, newest first.
       method: GET

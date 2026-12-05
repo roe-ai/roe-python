@@ -28,12 +28,16 @@ class AgentRunAsyncManyRequest:
 
         Attributes:
             inputs (list[AgentExecutionRequest]): List of agent execution requests to process
+            metadata (Any | None | Unset): Optional metadata put on every job this request creates, as a JSON object or JSON
+                string. An input that matches an existing job reuses that job, which keeps the metadata it already has. Keys Roe
+                manages (any `_roe` key, `batch_id`, `batch_metadata` and the grader keys) are left out without an error.
             max_concurrent_jobs (int | Unset): Optional cap on how many of these jobs run at once. The rest wait as pending
                 and start as running jobs finish. Unset = no cap beyond the organization's concurrent job limit. An input that
                 matches a job already in progress reuses that job, which keeps the cap it was started with.
      """
 
     inputs: list[AgentExecutionRequest]
+    metadata: Any | None | Unset = UNSET
     max_concurrent_jobs: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -50,6 +54,12 @@ class AgentRunAsyncManyRequest:
 
 
 
+        metadata: Any | None | Unset
+        if isinstance(self.metadata, Unset):
+            metadata = UNSET
+        else:
+            metadata = self.metadata
+
         max_concurrent_jobs = self.max_concurrent_jobs
 
 
@@ -58,6 +68,8 @@ class AgentRunAsyncManyRequest:
         field_dict.update({
             "inputs": inputs,
         })
+        if metadata is not UNSET:
+            field_dict["metadata"] = metadata
         if max_concurrent_jobs is not UNSET:
             field_dict["max_concurrent_jobs"] = max_concurrent_jobs
 
@@ -79,10 +91,21 @@ class AgentRunAsyncManyRequest:
             inputs.append(inputs_item)
 
 
+        def _parse_metadata(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        metadata = _parse_metadata(d.pop("metadata", UNSET))
+
+
         max_concurrent_jobs = d.pop("max_concurrent_jobs", UNSET)
 
         agent_run_async_many_request = cls(
             inputs=inputs,
+            metadata=metadata,
             max_concurrent_jobs=max_concurrent_jobs,
         )
 
