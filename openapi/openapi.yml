@@ -2017,12 +2017,12 @@ paths:
   /v1/agents/run/{agent_id}/async/many/:
     post:
       operationId: agents_run_async_many
-      description: 'Execute an agent with multiple inputs asynchronously and return
-        job IDs for tracking results. Job `metadata` is not supported on this endpoint:
-        any `metadata` key — top-level or inside an `inputs` item — is silently ignored
-        and the jobs are created without user metadata. Use the single-run endpoints
-        to attach metadata to a job. Set `max_concurrent_jobs` to cap how many of
-        the jobs run at once.'
+      description: Execute an agent with multiple inputs asynchronously and return
+        job IDs for tracking results. Top-level `metadata` is put on every job the
+        request creates; a `metadata` key inside an `inputs` item is ignored. An input
+        that matches an existing job reuses that job, which keeps the metadata it
+        already has. Set `max_concurrent_jobs` to cap how many of the jobs run at
+        once.
       summary: Run agent asynchronously with multiple inputs
       parameters:
       - in: path
@@ -4467,6 +4467,85 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorDetailResponse'
           description: ''
+  /v1/workflows/{workflow_id}/duplicate/:
+    post:
+      operationId: workflows_duplicate_create
+      description: Create a workflow named after this one, with a copy of its current
+        version as its first version. A current version still in the old format can't
+        be copied.
+      summary: Duplicate a workflow
+      parameters:
+      - in: path
+        name: workflow_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: organization_id
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+        description: Organization ID. This is required for access control. It can
+          be provided via query or request body depending on the endpoint.
+      tags:
+      - workflows
+      - sdk
+      security:
+      - apiKeyAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowDetail'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - type: object
+                  additionalProperties:
+                    oneOf:
+                    - type: array
+                      items:
+                        type: string
+                    - type: string
+                  description: 'Validation failure: a map of field name to a list
+                    of error messages (DRF serializers) or a single message (e.g.
+                    organization_id validation).'
+                - type: object
+                  properties:
+                    detail:
+                      type: string
+                    errors:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          step_id:
+                            type:
+                            - string
+                            - 'null'
+                          message:
+                            type: string
+                        required:
+                        - step_id
+                        - message
+                  required:
+                  - detail
+                  - errors
+                  description: The definition failed its save checks; each error names
+                    its step.
+          description: Invalid request, or a definition that fails its save checks.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDetailResponse'
+          description: ''
   /v1/workflows/{workflow_id}/runs/:
     get:
       operationId: workflows_runs_list
@@ -4862,7 +4941,8 @@ paths:
   /v1/workflows/{workflow_id}/versions/{version_id}/set-current/:
     post:
       operationId: workflows_versions_set_current_create
-      description: Make a version the one that runs by default.
+      description: Make a version the one that runs by default. A version still in
+        the old format can't become current.
       summary: Set the current workflow version
       parameters:
       - in: path
@@ -4897,6 +4977,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/WorkflowVersionDetail'
           description: ''
+        '400':
+          description: The version is in the old format.
         '404':
           content:
             application/json:
@@ -5004,9 +5086,10 @@ components:
           additionalProperties: true
           description: Optional metadata stored as-is on the created agent job. A
             JSON-encoded object string is also accepted; null is treated the same
-            as omitting the field (empty metadata). Only honored by the single-run
-            endpoints — when this object is an item of the run-async-many `inputs`
-            list, `metadata` is ignored.
+            as omitting the field (empty metadata). Keys starting with `_roe` are
+            refused. A run that reuses a cached job leaves that job's metadata as
+            it is. Only honored by the single-run endpoints — when this object is
+            an item of the run-async-many `inputs` list, `metadata` is ignored.
       additionalProperties: true
     AgentInputDefinition:
       type: object
@@ -5369,6 +5452,15 @@ components:
           items:
             $ref: '#/components/schemas/AgentExecutionRequest'
           description: List of agent execution requests to process
+        metadata:
+          oneOf:
+          - {}
+          - type: 'null'
+          description: Optional metadata put on every job this request creates, as
+            a JSON object or JSON string. An input that matches an existing job reuses
+            that job, which keeps the metadata it already has. Keys Roe manages (any
+            `_roe` key, `batch_id`, `batch_metadata` and the grader keys) are left
+            out without an error.
         max_concurrent_jobs:
           type: integer
           minimum: 1
@@ -5502,6 +5594,16 @@ components:
             $ref: '#/components/schemas/PostActionSpec'
           readOnly: true
           description: Connector write actions configured on this version.
+        tool_count:
+          type:
+          - integer
+          - 'null'
+          readOnly: true
+          description: 'Agent tools this version''s connector sources give it: the
+            APIs each selects, or all its connection offers when it selects none.
+            Every tool is sent to the model on each turn, and models choose worse
+            past about 40. Null in lists, and when a Custom MCP source selects no
+            tools, as only its server knows how many it lists.'
         organization_id:
           type: string
           format: uuid
@@ -5527,6 +5629,7 @@ components:
       - post_actions
       - readonly
       - supports_memory
+      - tool_count
       - version_name
     AgentVersionCreateRequest:
       type: object
@@ -5882,6 +5985,13 @@ components:
         account_label:
           type: string
           readOnly: true
+        vendor_name:
+          type: string
+          readOnly: true
+        vendor_logo_url:
+          type: string
+          format: uri
+          readOnly: true
         lifecycle:
           $ref: '#/components/schemas/LifecycleEnum'
         created_at:
@@ -5910,6 +6020,8 @@ components:
       - organization
       - updated_at
       - user
+      - vendor_logo_url
+      - vendor_name
     ConnectionAuthenticationCheck:
       type: object
       properties:
@@ -6014,6 +6126,13 @@ components:
         account_label:
           type: string
           readOnly: true
+        vendor_name:
+          type: string
+          readOnly: true
+        vendor_logo_url:
+          type: string
+          format: uri
+          readOnly: true
         lifecycle:
           $ref: '#/components/schemas/LifecycleEnum'
         setup_count:
@@ -6045,6 +6164,8 @@ components:
       - setup_count
       - updated_at
       - user
+      - vendor_logo_url
+      - vendor_name
     ConnectionStep:
       additionalProperties: false
       description: |-

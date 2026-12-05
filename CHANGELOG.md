@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.27
+
+Built from roe-main release `1-1-9`.
+
+### Added
+
+- Added `client.workflows.duplicate(...)` to create a copy of a workflow from its current version, and the corresponding raw operation `workflows_duplicate_create` for `POST /v1/workflows/{workflow_id}/duplicate/`.
+- `AgentRunAsyncManyRequest` now accepts an optional `metadata` field, so you can send top-level metadata with async multi-run requests.
+- `AgentVersion` now includes the required `tool_count` field.
+- `Connection` and `ConnectionList` now include the required fields `vendor_name` and `vendor_logo_url`.
+
 ## 1.1.26
 
 Built from roe-main release `1-1-8`.

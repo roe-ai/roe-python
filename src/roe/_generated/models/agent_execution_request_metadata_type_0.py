@@ -21,8 +21,9 @@ T = TypeVar("T", bound="AgentExecutionRequestMetadataType0")
 @_attrs_define
 class AgentExecutionRequestMetadataType0:
     """ Optional metadata stored as-is on the created agent job. A JSON-encoded object string is also accepted; null is
-    treated the same as omitting the field (empty metadata). Only honored by the single-run endpoints — when this object
-    is an item of the run-async-many `inputs` list, `metadata` is ignored.
+    treated the same as omitting the field (empty metadata). Keys starting with `_roe` are refused. A run that reuses a
+    cached job leaves that job's metadata as it is. Only honored by the single-run endpoints — when this object is an
+    item of the run-async-many `inputs` list, `metadata` is ignored.
 
      """
 

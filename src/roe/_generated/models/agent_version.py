@@ -46,6 +46,10 @@ class AgentVersion:
                 is rejected. Per-case detail belongs inside the value of an accepted field, which is free text.
             engine_config (Any): Engine configuration.
             post_actions (list[PostActionSpec]): Connector write actions configured on this version.
+            tool_count (int | None): Agent tools this version's connector sources give it: the APIs each selects, or all its
+                connection offers when it selects none. Every tool is sent to the model on each turn, and models choose worse
+                past about 40. Null in lists, and when a Custom MCP source selects no tools, as only its server knows how many
+                it lists.
             organization_id (UUID): Organization ID from base_agent.
             readonly (bool):
             base_agent (BaseAgent): Serializer for BaseAgent (agent config)
@@ -63,6 +67,7 @@ class AgentVersion:
     input_definitions: list[AgentInputDefinition]
     engine_config: Any
     post_actions: list[PostActionSpec]
+    tool_count: int | None
     organization_id: UUID
     readonly: bool
     base_agent: BaseAgent
@@ -109,6 +114,9 @@ class AgentVersion:
 
 
 
+        tool_count: int | None
+        tool_count = self.tool_count
+
         organization_id = str(self.organization_id)
 
         readonly = self.readonly
@@ -139,6 +147,7 @@ class AgentVersion:
             "input_definitions": input_definitions,
             "engine_config": engine_config,
             "post_actions": post_actions,
+            "tool_count": tool_count,
             "organization_id": organization_id,
             "readonly": readonly,
             "base_agent": base_agent,
@@ -201,6 +210,14 @@ class AgentVersion:
             post_actions.append(post_actions_item)
 
 
+        def _parse_tool_count(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        tool_count = _parse_tool_count(d.pop("tool_count"))
+
+
         organization_id = UUID(d.pop("organization_id"))
 
 
@@ -246,6 +263,7 @@ class AgentVersion:
             input_definitions=input_definitions,
             engine_config=engine_config,
             post_actions=post_actions,
+            tool_count=tool_count,
             organization_id=organization_id,
             readonly=readonly,
             base_agent=base_agent,

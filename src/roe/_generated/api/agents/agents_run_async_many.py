@@ -148,11 +148,10 @@ def sync_detailed(
 ) -> Response[AgentsRunAsyncManyResponse400Type1 | AgentsRunAsyncManyResponse400Type2 | list[str] | ErrorDetailResponse | list[UUID]]:
     """ Run agent asynchronously with multiple inputs
 
-     Execute an agent with multiple inputs asynchronously and return job IDs for tracking results. Job
-    `metadata` is not supported on this endpoint: any `metadata` key — top-level or inside an `inputs`
-    item — is silently ignored and the jobs are created without user metadata. Use the single-run
-    endpoints to attach metadata to a job. Set `max_concurrent_jobs` to cap how many of the jobs run at
-    once.
+     Execute an agent with multiple inputs asynchronously and return job IDs for tracking results. Top-
+    level `metadata` is put on every job the request creates; a `metadata` key inside an `inputs` item
+    is ignored. An input that matches an existing job reuses that job, which keeps the metadata it
+    already has. Set `max_concurrent_jobs` to cap how many of the jobs run at once.
 
     Args:
         agent_id (UUID):
@@ -191,11 +190,10 @@ def sync(
 ) -> AgentsRunAsyncManyResponse400Type1 | AgentsRunAsyncManyResponse400Type2 | list[str] | ErrorDetailResponse | list[UUID] | None:
     """ Run agent asynchronously with multiple inputs
 
-     Execute an agent with multiple inputs asynchronously and return job IDs for tracking results. Job
-    `metadata` is not supported on this endpoint: any `metadata` key — top-level or inside an `inputs`
-    item — is silently ignored and the jobs are created without user metadata. Use the single-run
-    endpoints to attach metadata to a job. Set `max_concurrent_jobs` to cap how many of the jobs run at
-    once.
+     Execute an agent with multiple inputs asynchronously and return job IDs for tracking results. Top-
+    level `metadata` is put on every job the request creates; a `metadata` key inside an `inputs` item
+    is ignored. An input that matches an existing job reuses that job, which keeps the metadata it
+    already has. Set `max_concurrent_jobs` to cap how many of the jobs run at once.
 
     Args:
         agent_id (UUID):
@@ -229,11 +227,10 @@ async def asyncio_detailed(
 ) -> Response[AgentsRunAsyncManyResponse400Type1 | AgentsRunAsyncManyResponse400Type2 | list[str] | ErrorDetailResponse | list[UUID]]:
     """ Run agent asynchronously with multiple inputs
 
-     Execute an agent with multiple inputs asynchronously and return job IDs for tracking results. Job
-    `metadata` is not supported on this endpoint: any `metadata` key — top-level or inside an `inputs`
-    item — is silently ignored and the jobs are created without user metadata. Use the single-run
-    endpoints to attach metadata to a job. Set `max_concurrent_jobs` to cap how many of the jobs run at
-    once.
+     Execute an agent with multiple inputs asynchronously and return job IDs for tracking results. Top-
+    level `metadata` is put on every job the request creates; a `metadata` key inside an `inputs` item
+    is ignored. An input that matches an existing job reuses that job, which keeps the metadata it
+    already has. Set `max_concurrent_jobs` to cap how many of the jobs run at once.
 
     Args:
         agent_id (UUID):
@@ -272,11 +269,10 @@ async def asyncio(
 ) -> AgentsRunAsyncManyResponse400Type1 | AgentsRunAsyncManyResponse400Type2 | list[str] | ErrorDetailResponse | list[UUID] | None:
     """ Run agent asynchronously with multiple inputs
 
-     Execute an agent with multiple inputs asynchronously and return job IDs for tracking results. Job
-    `metadata` is not supported on this endpoint: any `metadata` key — top-level or inside an `inputs`
-    item — is silently ignored and the jobs are created without user metadata. Use the single-run
-    endpoints to attach metadata to a job. Set `max_concurrent_jobs` to cap how many of the jobs run at
-    once.
+     Execute an agent with multiple inputs asynchronously and return job IDs for tracking results. Top-
+    level `metadata` is put on every job the request creates; a `metadata` key inside an `inputs` item
+    is ignored. An input that matches an existing job reuses that job, which keeps the metadata it
+    already has. Set `max_concurrent_jobs` to cap how many of the jobs run at once.
 
     Args:
         agent_id (UUID):

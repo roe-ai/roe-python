@@ -1210,6 +1210,20 @@ result = client.workflows.delete(
 )
 ```
 
+#### `workflows_duplicate_create`
+
+Duplicate a workflow
+
+```python
+from roe import RoeClient
+
+client = RoeClient()
+
+result = client.workflows.duplicate(
+    workflow_id="workflow_id",  # required
+)
+```
+
 #### `workflows_versions_list`
 
 List workflow versions
