@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.28
+
+Built from roe-main release `1-1-10`.
+
+### Added
+
+- Added the optional `auto_test_reads` field to `roe._generated.models.Connection` and the connection write models `roe._generated.models.CreateConnectionRequest`, `roe._generated.models.UpdateConnectionRequest`, and `roe._generated.models.PatchedUpdateConnectionRequest`. You can now read and set this flag when creating, replacing, or patching a connection.
+
 ## 1.1.27
 
 Built from roe-main release `1-1-9`.

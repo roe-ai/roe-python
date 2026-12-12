@@ -5992,6 +5992,8 @@ components:
           type: string
           format: uri
           readOnly: true
+        auto_test_reads:
+          type: boolean
         lifecycle:
           $ref: '#/components/schemas/LifecycleEnum'
         created_at:
@@ -6395,6 +6397,11 @@ components:
           additionalProperties:
             type: string
             minLength: 1
+        auto_test_reads:
+          type: boolean
+          default: true
+          description: Let Roe send discovered GET reads that are on to the vendor
+            on its own to test them. Off, each read waits until a person tests it.
         organization_id:
           type:
           - string
@@ -7545,6 +7552,11 @@ components:
             minLength: 1
         lifecycle:
           $ref: '#/components/schemas/LifecycleEnum'
+        auto_test_reads:
+          type: boolean
+          description: Let Roe send discovered GET reads that are on to the vendor
+            on its own to test them. Off, each read waits until a person tests it.
+            Turning it on tests them right away.
         confirm_in_use:
           type: boolean
           description: Save a config change that alters calls for agents or webhooks
@@ -8522,6 +8534,11 @@ components:
             minLength: 1
         lifecycle:
           $ref: '#/components/schemas/LifecycleEnum'
+        auto_test_reads:
+          type: boolean
+          description: Let Roe send discovered GET reads that are on to the vendor
+            on its own to test them. Off, each read waits until a person tests it.
+            Turning it on tests them right away.
         confirm_in_use:
           type: boolean
           description: Save a config change that alters calls for agents or webhooks

@@ -65,6 +65,7 @@ class Connection:
             config (Any | Unset):
             status (StatusEnum | Unset): * `active` - Active
                 * `error` - Error
+            auto_test_reads (bool | Unset):
             lifecycle (LifecycleEnum | Unset): * `active` - Active
                 * `archived` - Archived
                 * `disconnected` - Disconnected
@@ -92,6 +93,7 @@ class Connection:
     description: str | Unset = UNSET
     config: Any | Unset = UNSET
     status: StatusEnum | Unset = UNSET
+    auto_test_reads: bool | Unset = UNSET
     lifecycle: LifecycleEnum | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -163,6 +165,8 @@ class Connection:
             status = self.status.value
 
 
+        auto_test_reads = self.auto_test_reads
+
         lifecycle: str | Unset = UNSET
         if not isinstance(self.lifecycle, Unset):
             lifecycle = self.lifecycle.value
@@ -198,6 +202,8 @@ class Connection:
             field_dict["config"] = config
         if status is not UNSET:
             field_dict["status"] = status
+        if auto_test_reads is not UNSET:
+            field_dict["auto_test_reads"] = auto_test_reads
         if lifecycle is not UNSET:
             field_dict["lifecycle"] = lifecycle
 
@@ -343,6 +349,8 @@ class Connection:
 
 
 
+        auto_test_reads = d.pop("auto_test_reads", UNSET)
+
         _lifecycle = d.pop("lifecycle", UNSET)
         lifecycle: LifecycleEnum | Unset
         if isinstance(_lifecycle,  Unset):
@@ -376,6 +384,7 @@ class Connection:
             description=description,
             config=config,
             status=status,
+            auto_test_reads=auto_test_reads,
             lifecycle=lifecycle,
         )
 
