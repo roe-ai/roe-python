@@ -552,18 +552,6 @@ paths:
         schema:
           type: string
       - in: query
-        name: group_id
-        schema:
-          type: string
-          format: uuid
-        description: Only this group's jobs (a workflow run or a support conversation).
-      - in: query
-        name: grouped
-        schema:
-          type: boolean
-        description: 'One row per job group: a group''s newest job for this agent
-          stands in for its other jobs. Jobs outside a group are listed as usual.'
-      - in: query
         name: job_id
         schema:
           type: string
@@ -2017,12 +2005,12 @@ paths:
   /v1/agents/run/{agent_id}/async/many/:
     post:
       operationId: agents_run_async_many
-      description: Execute an agent with multiple inputs asynchronously and return
-        job IDs for tracking results. Top-level `metadata` is put on every job the
-        request creates; a `metadata` key inside an `inputs` item is ignored. An input
-        that matches an existing job reuses that job, which keeps the metadata it
-        already has. Set `max_concurrent_jobs` to cap how many of the jobs run at
-        once.
+      description: 'Execute an agent with multiple inputs asynchronously and return
+        job IDs for tracking results. Job `metadata` is not supported on this endpoint:
+        any `metadata` key — top-level or inside an `inputs` item — is silently ignored
+        and the jobs are created without user metadata. Use the single-run endpoints
+        to attach metadata to a job. Set `max_concurrent_jobs` to cap how many of
+        the jobs run at once.'
       summary: Run agent asynchronously with multiple inputs
       parameters:
       - in: path
@@ -4467,85 +4455,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorDetailResponse'
           description: ''
-  /v1/workflows/{workflow_id}/duplicate/:
-    post:
-      operationId: workflows_duplicate_create
-      description: Create a workflow named after this one, with a copy of its current
-        version as its first version. A current version still in the old format can't
-        be copied.
-      summary: Duplicate a workflow
-      parameters:
-      - in: path
-        name: workflow_id
-        schema:
-          type: string
-          format: uuid
-        required: true
-      - name: organization_id
-        in: query
-        required: false
-        schema:
-          type: string
-          format: uuid
-        description: Organization ID. This is required for access control. It can
-          be provided via query or request body depending on the endpoint.
-      tags:
-      - workflows
-      - sdk
-      security:
-      - apiKeyAuth: []
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WorkflowDetail'
-          description: ''
-        '400':
-          content:
-            application/json:
-              schema:
-                oneOf:
-                - type: object
-                  additionalProperties:
-                    oneOf:
-                    - type: array
-                      items:
-                        type: string
-                    - type: string
-                  description: 'Validation failure: a map of field name to a list
-                    of error messages (DRF serializers) or a single message (e.g.
-                    organization_id validation).'
-                - type: object
-                  properties:
-                    detail:
-                      type: string
-                    errors:
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          step_id:
-                            type:
-                            - string
-                            - 'null'
-                          message:
-                            type: string
-                        required:
-                        - step_id
-                        - message
-                  required:
-                  - detail
-                  - errors
-                  description: The definition failed its save checks; each error names
-                    its step.
-          description: Invalid request, or a definition that fails its save checks.
-        '404':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorDetailResponse'
-          description: ''
   /v1/workflows/{workflow_id}/runs/:
     get:
       operationId: workflows_runs_list
@@ -4810,10 +4719,8 @@ paths:
     post:
       operationId: workflows_versions_create
       description: Save a new version from a complete block-format definition and
-        make it current. Agent versions stay pinned as given. With base_version_id,
-        the current version's post actions become final connection steps that keep
-        going when they fail; any that can't, and all of them without it, carry over
-        as post actions, and conversion_reasons says why.
+        make it current. Agent versions stay pinned as given, and the current version's
+        post actions carry over.
       summary: Save a workflow version
       parameters:
       - in: path
@@ -4941,8 +4848,7 @@ paths:
   /v1/workflows/{workflow_id}/versions/{version_id}/set-current/:
     post:
       operationId: workflows_versions_set_current_create
-      description: Make a version the one that runs by default. A version still in
-        the old format can't become current.
+      description: Make a version the one that runs by default.
       summary: Set the current workflow version
       parameters:
       - in: path
@@ -4977,8 +4883,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/WorkflowVersionDetail'
           description: ''
-        '400':
-          description: The version is in the old format.
         '404':
           content:
             application/json:
@@ -5086,10 +4990,9 @@ components:
           additionalProperties: true
           description: Optional metadata stored as-is on the created agent job. A
             JSON-encoded object string is also accepted; null is treated the same
-            as omitting the field (empty metadata). Keys starting with `_roe` are
-            refused. A run that reuses a cached job leaves that job's metadata as
-            it is. Only honored by the single-run endpoints — when this object is
-            an item of the run-async-many `inputs` list, `metadata` is ignored.
+            as omitting the field (empty metadata). Only honored by the single-run
+            endpoints — when this object is an item of the run-async-many `inputs`
+            list, `metadata` is ignored.
       additionalProperties: true
     AgentInputDefinition:
       type: object
@@ -5452,15 +5355,6 @@ components:
           items:
             $ref: '#/components/schemas/AgentExecutionRequest'
           description: List of agent execution requests to process
-        metadata:
-          oneOf:
-          - {}
-          - type: 'null'
-          description: Optional metadata put on every job this request creates, as
-            a JSON object or JSON string. An input that matches an existing job reuses
-            that job, which keeps the metadata it already has. Keys Roe manages (any
-            `_roe` key, `batch_id`, `batch_metadata` and the grader keys) are left
-            out without an error.
         max_concurrent_jobs:
           type: integer
           minimum: 1
@@ -5489,11 +5383,6 @@ components:
           additionalProperties:
             type: string
           type: object
-        policy_version_id:
-          anyOf:
-          - type: string
-          - type: 'null'
-          default: null
       required:
       - kind
       - id
@@ -5594,16 +5483,6 @@ components:
             $ref: '#/components/schemas/PostActionSpec'
           readOnly: true
           description: Connector write actions configured on this version.
-        tool_count:
-          type:
-          - integer
-          - 'null'
-          readOnly: true
-          description: 'Agent tools this version''s connector sources give it: the
-            APIs each selects, or all its connection offers when it selects none.
-            Every tool is sent to the model on each turn, and models choose worse
-            past about 40. Null in lists, and when a Custom MCP source selects no
-            tools, as only its server knows how many it lists.'
         organization_id:
           type: string
           format: uuid
@@ -5629,7 +5508,6 @@ components:
       - post_actions
       - readonly
       - supports_memory
-      - tool_count
       - version_name
     AgentVersionCreateRequest:
       type: object
@@ -5985,15 +5863,6 @@ components:
         account_label:
           type: string
           readOnly: true
-        vendor_name:
-          type: string
-          readOnly: true
-        vendor_logo_url:
-          type: string
-          format: uri
-          readOnly: true
-        auto_test_reads:
-          type: boolean
         lifecycle:
           $ref: '#/components/schemas/LifecycleEnum'
         created_at:
@@ -6022,8 +5891,6 @@ components:
       - organization
       - updated_at
       - user
-      - vendor_logo_url
-      - vendor_name
     ConnectionAuthenticationCheck:
       type: object
       properties:
@@ -6128,13 +5995,6 @@ components:
         account_label:
           type: string
           readOnly: true
-        vendor_name:
-          type: string
-          readOnly: true
-        vendor_logo_url:
-          type: string
-          format: uri
-          readOnly: true
         lifecycle:
           $ref: '#/components/schemas/LifecycleEnum'
         setup_count:
@@ -6166,8 +6026,6 @@ components:
       - setup_count
       - updated_at
       - user
-      - vendor_logo_url
-      - vendor_name
     ConnectionStep:
       additionalProperties: false
       description: |-
@@ -6195,9 +6053,6 @@ components:
           additionalProperties:
             type: string
           type: object
-        continue_on_failure:
-          default: false
-          type: boolean
       required:
       - kind
       - id
@@ -6279,12 +6134,6 @@ components:
           oneOf:
           - $ref: '#/components/schemas/ConnectorBrowserSession'
           - type: 'null'
-        sign_in_config_fields:
-          type: array
-          items:
-            type: string
-          description: Config fields a connection must fill in before it can save
-            a browser sign-in of a whole site; empty when the connector has none.
         auth_methods:
           type: array
           items:
@@ -6294,9 +6143,6 @@ components:
           type: boolean
           description: Whether a passing connection test proves the credentials work,
             rather than only that the service answered.
-        requires_setup:
-          type: boolean
-          description: Whether this connector's context sources must use a setup.
       required:
       - auth_methods
       - auth_schema
@@ -6310,8 +6156,6 @@ components:
       - dynamic_input_test_fields
       - icon
       - id
-      - requires_setup
-      - sign_in_config_fields
       - supports_delivery
       - test_proves_credentials
     ConnectorTypeEnum:
@@ -6397,11 +6241,6 @@ components:
           additionalProperties:
             type: string
             minLength: 1
-        auto_test_reads:
-          type: boolean
-          default: true
-          description: Let Roe send discovered GET reads that are on to the vendor
-            on its own to test them. Off, each read waits until a person tests it.
         organization_id:
           type:
           - string
@@ -6949,82 +6788,6 @@ components:
       required:
       - key
       type: object
-    JobGroupSummary:
-      type: object
-      description: The jobs of one workflow run or one support conversation, as one
-        row.
-      properties:
-        id:
-          type: string
-          format: uuid
-          description: Pass as `group_id` to list the group's jobs
-        kind:
-          allOf:
-          - $ref: '#/components/schemas/KindEnum'
-          description: |-
-            What the group is: a workflow run or a support conversation
-
-            * `workflow_run` - workflow_run
-            * `conversation` - conversation
-        label:
-          type: string
-          description: 'The workflow and short run ID ("Customer review · Run 7c2e91"),
-            or the channel and ticket number ("Zendesk #4567")'
-        job_count:
-          type: integer
-          description: The group's jobs for this job's agent
-        failed_count:
-          type: integer
-          description: How many of those jobs failed
-        status_code:
-          type:
-          - integer
-          - 'null'
-          description: A workflow run's status code
-        phase:
-          type:
-          - string
-          - 'null'
-          description: 'A conversation''s phase: conversation, investigation_triggered,
-            actioned or auto_closed'
-        workflow_id:
-          type:
-          - string
-          - 'null'
-          format: uuid
-        workflow_name:
-          type:
-          - string
-          - 'null'
-        run_id:
-          type:
-          - string
-          - 'null'
-          format: uuid
-        session_id:
-          type:
-          - string
-          - 'null'
-          format: uuid
-        support_agent_id:
-          type:
-          - string
-          - 'null'
-          format: uuid
-          description: The support agent whose conversation it is
-      required:
-      - failed_count
-      - id
-      - job_count
-      - kind
-      - label
-      - phase
-      - run_id
-      - session_id
-      - status_code
-      - support_agent_id
-      - workflow_id
-      - workflow_name
     JobInput:
       type: object
       description: Serializer for individual job input data
@@ -7049,14 +6812,6 @@ components:
       - description
       - key
       - value
-    KindEnum:
-      enum:
-      - workflow_run
-      - conversation
-      type: string
-      description: |-
-        * `workflow_run` - workflow_run
-        * `conversation` - conversation
     LifecycleEnum:
       enum:
       - active
@@ -7144,13 +6899,6 @@ components:
           - $ref: '#/components/schemas/UserInfo'
           - type: 'null'
           readOnly: true
-        group:
-          oneOf:
-          - $ref: '#/components/schemas/JobGroupSummary'
-          - type: 'null'
-          readOnly: true
-          description: The workflow run or support conversation this job belongs to,
-            if any
       required:
       - agent_version_id
       - agent_version_name
@@ -7159,7 +6907,6 @@ components:
       - duration_ms
       - evaluation
       - feedback_review
-      - group
       - id
       - last_updated_at
       - review_state
@@ -7552,11 +7299,6 @@ components:
             minLength: 1
         lifecycle:
           $ref: '#/components/schemas/LifecycleEnum'
-        auto_test_reads:
-          type: boolean
-          description: Let Roe send discovered GET reads that are on to the vendor
-            on its own to test them. Off, each read waits until a person tests it.
-            Turning it on tests them right away.
         confirm_in_use:
           type: boolean
           description: Save a config change that alters calls for agents or webhooks
@@ -8081,10 +7823,6 @@ components:
     StepRun:
       type: object
       properties:
-        id:
-          type: string
-          format: uuid
-          readOnly: true
         step_id:
           type: string
           maxLength: 200
@@ -8121,11 +7859,6 @@ components:
           oneOf:
           - $ref: '#/components/schemas/StepRunDeliveryEnum'
           - type: 'null'
-        retryable:
-          type: boolean
-          readOnly: true
-          description: Whether this failed send can be retried on its own, without
-            running the run's other steps again.
         started_at:
           type:
           - string
@@ -8139,8 +7872,6 @@ components:
       required:
       - child_job_id
       - execution_path
-      - id
-      - retryable
       - status
       - step_id
     StepRunDeliveryEnum:
@@ -8534,11 +8265,6 @@ components:
             minLength: 1
         lifecycle:
           $ref: '#/components/schemas/LifecycleEnum'
-        auto_test_reads:
-          type: boolean
-          description: Let Roe send discovered GET reads that are on to the vendor
-            on its own to test them. Off, each read waits until a person tests it.
-            Turning it on tests them right away.
         confirm_in_use:
           type: boolean
           description: Save a config change that alters calls for agents or webhooks
@@ -8798,6 +8524,7 @@ components:
             - $ref: '#/components/schemas/ForEachBlock'
             - $ref: '#/components/schemas/ApprovalBlock'
             - $ref: '#/components/schemas/ParallelBlock'
+          minItems: 1
           type: array
         result:
           anyOf:
@@ -8842,6 +8569,7 @@ components:
             - $ref: '#/components/schemas/ForEachBlock'
             - $ref: '#/components/schemas/ApprovalBlock'
             - $ref: '#/components/schemas/ParallelBlock'
+          minItems: 1
           type: array
         result:
           anyOf:
@@ -9085,14 +8813,6 @@ components:
         description:
           type: string
           maxLength: 1024
-        base_version_id:
-          type:
-          - string
-          - 'null'
-          format: uuid
-          description: The version this definition was made from. When given, the
-            save is refused if another version has become current since, so an older
-            definition doesn't replace newer changes.
       required:
       - definition
     WorkflowVersionDetail:
@@ -9142,8 +8862,7 @@ components:
             type: string
           readOnly: true
           description: Why a read-only version couldn't be converted to the block
-            format; for another version, why any of its post actions can't become
-            a final step.
+            format.
       required:
       - conversion_reasons
       - definition

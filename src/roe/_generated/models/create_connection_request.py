@@ -64,8 +64,6 @@ class CreateConnectionRequest:
             description (str | Unset):
             auth_config (CreateConnectionRequestAuthConfig | Unset):
             dynamic_inputs (CreateConnectionRequestDynamicInputs | Unset):
-            auto_test_reads (bool | Unset): Let Roe send discovered GET reads that are on to the vendor on its own to test
-                them. Off, each read waits until a person tests it. Default: True.
             organization_id (None | Unset | UUID):
      """
 
@@ -75,7 +73,6 @@ class CreateConnectionRequest:
     description: str | Unset = UNSET
     auth_config: CreateConnectionRequestAuthConfig | Unset = UNSET
     dynamic_inputs: CreateConnectionRequestDynamicInputs | Unset = UNSET
-    auto_test_reads: bool | Unset = True
     organization_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -103,8 +100,6 @@ class CreateConnectionRequest:
         if not isinstance(self.dynamic_inputs, Unset):
             dynamic_inputs = self.dynamic_inputs.to_dict()
 
-        auto_test_reads = self.auto_test_reads
-
         organization_id: None | str | Unset
         if isinstance(self.organization_id, Unset):
             organization_id = UNSET
@@ -127,8 +122,6 @@ class CreateConnectionRequest:
             field_dict["auth_config"] = auth_config
         if dynamic_inputs is not UNSET:
             field_dict["dynamic_inputs"] = dynamic_inputs
-        if auto_test_reads is not UNSET:
-            field_dict["auto_test_reads"] = auto_test_reads
         if organization_id is not UNSET:
             field_dict["organization_id"] = organization_id
 
@@ -176,8 +169,6 @@ class CreateConnectionRequest:
 
 
 
-        auto_test_reads = d.pop("auto_test_reads", UNSET)
-
         def _parse_organization_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -205,7 +196,6 @@ class CreateConnectionRequest:
             description=description,
             auth_config=auth_config,
             dynamic_inputs=dynamic_inputs,
-            auto_test_reads=auto_test_reads,
             organization_id=organization_id,
         )
 

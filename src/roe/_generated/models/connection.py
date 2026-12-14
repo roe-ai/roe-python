@@ -57,15 +57,12 @@ class Connection:
             last_verified_at (datetime.datetime | None):
             credentials_expire_at (datetime.datetime | None):
             account_label (str):
-            vendor_name (str):
-            vendor_logo_url (str):
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
             description (str | Unset):
             config (Any | Unset):
             status (StatusEnum | Unset): * `active` - Active
                 * `error` - Error
-            auto_test_reads (bool | Unset):
             lifecycle (LifecycleEnum | Unset): * `active` - Active
                 * `archived` - Archived
                 * `disconnected` - Disconnected
@@ -86,14 +83,11 @@ class Connection:
     last_verified_at: datetime.datetime | None
     credentials_expire_at: datetime.datetime | None
     account_label: str
-    vendor_name: str
-    vendor_logo_url: str
     created_at: datetime.datetime
     updated_at: datetime.datetime
     description: str | Unset = UNSET
     config: Any | Unset = UNSET
     status: StatusEnum | Unset = UNSET
-    auto_test_reads: bool | Unset = UNSET
     lifecycle: LifecycleEnum | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -148,10 +142,6 @@ class Connection:
 
         account_label = self.account_label
 
-        vendor_name = self.vendor_name
-
-        vendor_logo_url = self.vendor_logo_url
-
         created_at = self.created_at.isoformat()
 
         updated_at = self.updated_at.isoformat()
@@ -164,8 +154,6 @@ class Connection:
         if not isinstance(self.status, Unset):
             status = self.status.value
 
-
-        auto_test_reads = self.auto_test_reads
 
         lifecycle: str | Unset = UNSET
         if not isinstance(self.lifecycle, Unset):
@@ -191,8 +179,6 @@ class Connection:
             "last_verified_at": last_verified_at,
             "credentials_expire_at": credentials_expire_at,
             "account_label": account_label,
-            "vendor_name": vendor_name,
-            "vendor_logo_url": vendor_logo_url,
             "created_at": created_at,
             "updated_at": updated_at,
         })
@@ -202,8 +188,6 @@ class Connection:
             field_dict["config"] = config
         if status is not UNSET:
             field_dict["status"] = status
-        if auto_test_reads is not UNSET:
-            field_dict["auto_test_reads"] = auto_test_reads
         if lifecycle is not UNSET:
             field_dict["lifecycle"] = lifecycle
 
@@ -321,10 +305,6 @@ class Connection:
 
         account_label = d.pop("account_label")
 
-        vendor_name = d.pop("vendor_name")
-
-        vendor_logo_url = d.pop("vendor_logo_url")
-
         created_at = isoparse(d.pop("created_at"))
 
 
@@ -348,8 +328,6 @@ class Connection:
 
 
 
-
-        auto_test_reads = d.pop("auto_test_reads", UNSET)
 
         _lifecycle = d.pop("lifecycle", UNSET)
         lifecycle: LifecycleEnum | Unset
@@ -377,14 +355,11 @@ class Connection:
             last_verified_at=last_verified_at,
             credentials_expire_at=credentials_expire_at,
             account_label=account_label,
-            vendor_name=vendor_name,
-            vendor_logo_url=vendor_logo_url,
             created_at=created_at,
             updated_at=updated_at,
             description=description,
             config=config,
             status=status,
-            auto_test_reads=auto_test_reads,
             lifecycle=lifecycle,
         )
 
