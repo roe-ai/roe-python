@@ -49,17 +49,13 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Any | ErrorDetailResponse | WorkflowVersionDetail | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ErrorDetailResponse | WorkflowVersionDetail | None:
     if response.status_code == 200:
         response_200 = WorkflowVersionDetail.from_dict(response.json())
 
 
 
         return response_200
-
-    if response.status_code == 400:
-        response_400 = cast(Any, None)
-        return response_400
 
     if response.status_code == 404:
         response_404 = ErrorDetailResponse.from_dict(response.json())
@@ -74,7 +70,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Any | ErrorDetailResponse | WorkflowVersionDetail]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ErrorDetailResponse | WorkflowVersionDetail]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -90,10 +86,10 @@ def sync_detailed(
     client: AuthenticatedClient,
     organization_id: UUID | Unset = UNSET,
 
-) -> Response[Any | ErrorDetailResponse | WorkflowVersionDetail]:
+) -> Response[ErrorDetailResponse | WorkflowVersionDetail]:
     """ Set the current workflow version
 
-     Make a version the one that runs by default. A version still in the old format can't become current.
+     Make a version the one that runs by default.
 
     Args:
         workflow_id (UUID):
@@ -105,7 +101,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorDetailResponse | WorkflowVersionDetail]
+        Response[ErrorDetailResponse | WorkflowVersionDetail]
      """
 
 
@@ -129,10 +125,10 @@ def sync(
     client: AuthenticatedClient,
     organization_id: UUID | Unset = UNSET,
 
-) -> Any | ErrorDetailResponse | WorkflowVersionDetail | None:
+) -> ErrorDetailResponse | WorkflowVersionDetail | None:
     """ Set the current workflow version
 
-     Make a version the one that runs by default. A version still in the old format can't become current.
+     Make a version the one that runs by default.
 
     Args:
         workflow_id (UUID):
@@ -144,7 +140,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ErrorDetailResponse | WorkflowVersionDetail
+        ErrorDetailResponse | WorkflowVersionDetail
      """
 
 
@@ -163,10 +159,10 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     organization_id: UUID | Unset = UNSET,
 
-) -> Response[Any | ErrorDetailResponse | WorkflowVersionDetail]:
+) -> Response[ErrorDetailResponse | WorkflowVersionDetail]:
     """ Set the current workflow version
 
-     Make a version the one that runs by default. A version still in the old format can't become current.
+     Make a version the one that runs by default.
 
     Args:
         workflow_id (UUID):
@@ -178,7 +174,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorDetailResponse | WorkflowVersionDetail]
+        Response[ErrorDetailResponse | WorkflowVersionDetail]
      """
 
 
@@ -202,10 +198,10 @@ async def asyncio(
     client: AuthenticatedClient,
     organization_id: UUID | Unset = UNSET,
 
-) -> Any | ErrorDetailResponse | WorkflowVersionDetail | None:
+) -> ErrorDetailResponse | WorkflowVersionDetail | None:
     """ Set the current workflow version
 
-     Make a version the one that runs by default. A version still in the old format can't become current.
+     Make a version the one that runs by default.
 
     Args:
         workflow_id (UUID):
@@ -217,7 +213,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ErrorDetailResponse | WorkflowVersionDetail
+        ErrorDetailResponse | WorkflowVersionDetail
      """
 
 

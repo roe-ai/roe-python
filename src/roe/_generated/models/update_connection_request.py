@@ -49,8 +49,6 @@ class UpdateConnectionRequest:
             lifecycle (LifecycleEnum | Unset): * `active` - Active
                 * `archived` - Archived
                 * `disconnected` - Disconnected
-            auto_test_reads (bool | Unset): Let Roe send discovered GET reads that are on to the vendor on its own to test
-                them. Off, each read waits until a person tests it. Turning it on tests them right away.
             confirm_in_use (bool | Unset): Save a config change that alters calls for agents or webhooks that already use
                 the connection.
      """
@@ -61,7 +59,6 @@ class UpdateConnectionRequest:
     auth_config: UpdateConnectionRequestAuthConfig | Unset = UNSET
     dynamic_inputs: UpdateConnectionRequestDynamicInputs | Unset = UNSET
     lifecycle: LifecycleEnum | Unset = UNSET
-    auto_test_reads: bool | Unset = UNSET
     confirm_in_use: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -94,8 +91,6 @@ class UpdateConnectionRequest:
             lifecycle = self.lifecycle.value
 
 
-        auto_test_reads = self.auto_test_reads
-
         confirm_in_use = self.confirm_in_use
 
 
@@ -115,8 +110,6 @@ class UpdateConnectionRequest:
             field_dict["dynamic_inputs"] = dynamic_inputs
         if lifecycle is not UNSET:
             field_dict["lifecycle"] = lifecycle
-        if auto_test_reads is not UNSET:
-            field_dict["auto_test_reads"] = auto_test_reads
         if confirm_in_use is not UNSET:
             field_dict["confirm_in_use"] = confirm_in_use
 
@@ -174,8 +167,6 @@ class UpdateConnectionRequest:
 
 
 
-        auto_test_reads = d.pop("auto_test_reads", UNSET)
-
         confirm_in_use = d.pop("confirm_in_use", UNSET)
 
         update_connection_request = cls(
@@ -185,7 +176,6 @@ class UpdateConnectionRequest:
             auth_config=auth_config,
             dynamic_inputs=dynamic_inputs,
             lifecycle=lifecycle,
-            auto_test_reads=auto_test_reads,
             confirm_in_use=confirm_in_use,
         )
 
