@@ -103,7 +103,10 @@ def sync_detailed(
     """ Delete agent job data
 
      Delete uploaded inputs from S3, sanitize stored blob data (outputs, steps, logs, trace), and delete
-    workflow artifacts for an agent job without removing DB metadata.
+    workflow artifacts for an agent job without removing DB metadata. Purging a workflow run's first job
+    ends any approval the run still waits on as expired and deletes the copies of the run's data its
+    approvals keep. It is refused while the run waits on a customer's reply or still runs the steps an
+    approval let through.
 
     Args:
         job_id (UUID):
@@ -140,7 +143,10 @@ def sync(
     """ Delete agent job data
 
      Delete uploaded inputs from S3, sanitize stored blob data (outputs, steps, logs, trace), and delete
-    workflow artifacts for an agent job without removing DB metadata.
+    workflow artifacts for an agent job without removing DB metadata. Purging a workflow run's first job
+    ends any approval the run still waits on as expired and deletes the copies of the run's data its
+    approvals keep. It is refused while the run waits on a customer's reply or still runs the steps an
+    approval let through.
 
     Args:
         job_id (UUID):
@@ -172,7 +178,10 @@ async def asyncio_detailed(
     """ Delete agent job data
 
      Delete uploaded inputs from S3, sanitize stored blob data (outputs, steps, logs, trace), and delete
-    workflow artifacts for an agent job without removing DB metadata.
+    workflow artifacts for an agent job without removing DB metadata. Purging a workflow run's first job
+    ends any approval the run still waits on as expired and deletes the copies of the run's data its
+    approvals keep. It is refused while the run waits on a customer's reply or still runs the steps an
+    approval let through.
 
     Args:
         job_id (UUID):
@@ -209,7 +218,10 @@ async def asyncio(
     """ Delete agent job data
 
      Delete uploaded inputs from S3, sanitize stored blob data (outputs, steps, logs, trace), and delete
-    workflow artifacts for an agent job without removing DB metadata.
+    workflow artifacts for an agent job without removing DB metadata. Purging a workflow run's first job
+    ends any approval the run still waits on as expired and deletes the copies of the run's data its
+    approvals keep. It is refused while the run waits on a customer's reply or still runs the steps an
+    approval let through.
 
     Args:
         job_id (UUID):

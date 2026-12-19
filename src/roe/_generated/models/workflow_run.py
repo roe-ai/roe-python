@@ -14,6 +14,8 @@ from typing import cast
 from uuid import UUID
 import datetime
 
+if TYPE_CHECKING:
+  from ..models.workflow_run_waiting import WorkflowRunWaiting
 
 
 
@@ -36,6 +38,7 @@ class WorkflowRun:
                 * `failed` - failed
                 * `cancelled` - cancelled
             error_message (None | str):
+            waiting (None | WorkflowRunWaiting): Set while a gate holds part of the run: what it waits on.
             created_at (datetime.datetime):
      """
 
@@ -44,6 +47,7 @@ class WorkflowRun:
     version_id: None | UUID
     status: WorkflowRunStatusEnum
     error_message: None | str
+    waiting: None | WorkflowRunWaiting
     created_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -52,6 +56,7 @@ class WorkflowRun:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.workflow_run_waiting import WorkflowRunWaiting
         id = str(self.id)
 
         workflow_id = str(self.workflow_id)
@@ -67,6 +72,12 @@ class WorkflowRun:
         error_message: None | str
         error_message = self.error_message
 
+        waiting: dict[str, Any] | None
+        if isinstance(self.waiting, WorkflowRunWaiting):
+            waiting = self.waiting.to_dict()
+        else:
+            waiting = self.waiting
+
         created_at = self.created_at.isoformat()
 
 
@@ -78,6 +89,7 @@ class WorkflowRun:
             "version_id": version_id,
             "status": status,
             "error_message": error_message,
+            "waiting": waiting,
             "created_at": created_at,
         })
 
@@ -87,6 +99,7 @@ class WorkflowRun:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.workflow_run_waiting import WorkflowRunWaiting
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -129,6 +142,24 @@ class WorkflowRun:
         error_message = _parse_error_message(d.pop("error_message"))
 
 
+        def _parse_waiting(data: object) -> None | WorkflowRunWaiting:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                waiting_type_0 = WorkflowRunWaiting.from_dict(data)
+
+
+
+                return waiting_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | WorkflowRunWaiting, data)
+
+        waiting = _parse_waiting(d.pop("waiting"))
+
+
         created_at = isoparse(d.pop("created_at"))
 
 
@@ -140,6 +171,7 @@ class WorkflowRun:
             version_id=version_id,
             status=status,
             error_message=error_message,
+            waiting=waiting,
             created_at=created_at,
         )
 

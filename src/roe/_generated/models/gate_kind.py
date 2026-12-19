@@ -1,6 +1,7 @@
 from enum import Enum
 
 class GateKind(str, Enum):
+    CUSTOMER_REPLY = "customer_reply"
     FEEDBACK = "feedback"
     MANUAL = "manual"
 
