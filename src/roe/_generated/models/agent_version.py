@@ -41,6 +41,7 @@ class AgentVersion:
             engine_name (str): Engine Display Name
             supports_memory (bool): True when this engine has a built-in memory profile, so memory profiles can be
                 configured on it. Independent of whether memory is currently switched on.
+            supports_lessons (bool): True when this engine learns lessons from feedback; other engines keep memories.
             input_definitions (list[AgentInputDefinition]): List of input definitions for this agent version. Engines with
                 fixed job inputs (the policy-aware investigation engines) accept only the keys they declare; any additional key
                 is rejected. Per-case detail belongs inside the value of an accepted field, which is free text.
@@ -64,6 +65,7 @@ class AgentVersion:
     engine_class_id: str
     engine_name: str
     supports_memory: bool
+    supports_lessons: bool
     input_definitions: list[AgentInputDefinition]
     engine_config: Any
     post_actions: list[PostActionSpec]
@@ -97,6 +99,8 @@ class AgentVersion:
         engine_name = self.engine_name
 
         supports_memory = self.supports_memory
+
+        supports_lessons = self.supports_lessons
 
         input_definitions = []
         for input_definitions_item_data in self.input_definitions:
@@ -144,6 +148,7 @@ class AgentVersion:
             "engine_class_id": engine_class_id,
             "engine_name": engine_name,
             "supports_memory": supports_memory,
+            "supports_lessons": supports_lessons,
             "input_definitions": input_definitions,
             "engine_config": engine_config,
             "post_actions": post_actions,
@@ -187,6 +192,8 @@ class AgentVersion:
         engine_name = d.pop("engine_name")
 
         supports_memory = d.pop("supports_memory")
+
+        supports_lessons = d.pop("supports_lessons")
 
         input_definitions = []
         _input_definitions = d.pop("input_definitions")
@@ -260,6 +267,7 @@ class AgentVersion:
             engine_class_id=engine_class_id,
             engine_name=engine_name,
             supports_memory=supports_memory,
+            supports_lessons=supports_lessons,
             input_definitions=input_definitions,
             engine_config=engine_config,
             post_actions=post_actions,

@@ -228,6 +228,11 @@ apis:
         annotation: bool | None
         default: null
         pass_unset_when_none: true
+      - name: learn_from_past_jobs
+        location: body
+        annotation: bool | None
+        default: null
+        pass_unset_when_none: true
     - kind: body
       method_name: replace
       docstring: Replace an agent via PUT.
@@ -255,6 +260,11 @@ apis:
         default: null
         pass_unset_when_none: true
       - name: cache_failed_jobs
+        location: body
+        annotation: bool | None
+        default: null
+        pass_unset_when_none: true
+      - name: learn_from_past_jobs
         location: body
         annotation: bool | None
         default: null

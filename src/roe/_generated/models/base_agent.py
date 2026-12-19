@@ -38,6 +38,8 @@ class BaseAgent:
             name (str):
             disable_cache (bool): Whether to disable job cache fetching for this agent.
             cache_failed_jobs (bool): Whether to cache failed jobs for this agent.
+            learn_from_past_jobs (bool): Whether the agent learns from its past jobs, for example which sellers share a
+                phone. Off: it gets no lessons found in past jobs. Default true.
             organization_id (UUID): Organization ID that owns this agent.
             engine_class_id (str):
             current_version_id (UUID): UUID of the current agent version.
@@ -57,6 +59,7 @@ class BaseAgent:
     name: str
     disable_cache: bool
     cache_failed_jobs: bool
+    learn_from_past_jobs: bool
     organization_id: UUID
     engine_class_id: str
     current_version_id: UUID
@@ -86,6 +89,8 @@ class BaseAgent:
         disable_cache = self.disable_cache
 
         cache_failed_jobs = self.cache_failed_jobs
+
+        learn_from_past_jobs = self.learn_from_past_jobs
 
         organization_id = str(self.organization_id)
 
@@ -135,6 +140,7 @@ class BaseAgent:
             "name": name,
             "disable_cache": disable_cache,
             "cache_failed_jobs": cache_failed_jobs,
+            "learn_from_past_jobs": learn_from_past_jobs,
             "organization_id": organization_id,
             "engine_class_id": engine_class_id,
             "current_version_id": current_version_id,
@@ -176,6 +182,8 @@ class BaseAgent:
         disable_cache = d.pop("disable_cache")
 
         cache_failed_jobs = d.pop("cache_failed_jobs")
+
+        learn_from_past_jobs = d.pop("learn_from_past_jobs")
 
         organization_id = UUID(d.pop("organization_id"))
 
@@ -272,6 +280,7 @@ class BaseAgent:
             name=name,
             disable_cache=disable_cache,
             cache_failed_jobs=cache_failed_jobs,
+            learn_from_past_jobs=learn_from_past_jobs,
             organization_id=organization_id,
             engine_class_id=engine_class_id,
             current_version_id=current_version_id,

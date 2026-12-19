@@ -16,6 +16,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.step_run import StepRun
+  from ..models.workflow_run_waiting import WorkflowRunWaiting
 
 
 
@@ -38,9 +39,12 @@ class WorkflowRunDetail:
                 * `failed` - failed
                 * `cancelled` - cancelled
             error_message (None | str):
+            waiting (None | WorkflowRunWaiting): Set while a gate holds part of the run: what it waits on.
             created_at (datetime.datetime):
             inputs (Any):
-            outputs (list[Any] | None): The result step's output, once the run has finished.
+            outputs (list[Any] | None): The result step's output, once the run has finished. When the result is a Wait for
+                customer reply step: the final review plus how the wait ended (outcome) once the case is decided, or the review
+                it waits on when the case never went to the customer.
             steps (list[StepRun]):
      """
 
@@ -49,6 +53,7 @@ class WorkflowRunDetail:
     version_id: None | UUID
     status: WorkflowRunStatusEnum
     error_message: None | str
+    waiting: None | WorkflowRunWaiting
     created_at: datetime.datetime
     inputs: Any
     outputs: list[Any] | None
@@ -61,6 +66,7 @@ class WorkflowRunDetail:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.step_run import StepRun
+        from ..models.workflow_run_waiting import WorkflowRunWaiting
         id = str(self.id)
 
         workflow_id = str(self.workflow_id)
@@ -75,6 +81,12 @@ class WorkflowRunDetail:
 
         error_message: None | str
         error_message = self.error_message
+
+        waiting: dict[str, Any] | None
+        if isinstance(self.waiting, WorkflowRunWaiting):
+            waiting = self.waiting.to_dict()
+        else:
+            waiting = self.waiting
 
         created_at = self.created_at.isoformat()
 
@@ -104,6 +116,7 @@ class WorkflowRunDetail:
             "version_id": version_id,
             "status": status,
             "error_message": error_message,
+            "waiting": waiting,
             "created_at": created_at,
             "inputs": inputs,
             "outputs": outputs,
@@ -117,6 +130,7 @@ class WorkflowRunDetail:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.step_run import StepRun
+        from ..models.workflow_run_waiting import WorkflowRunWaiting
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -159,6 +173,24 @@ class WorkflowRunDetail:
         error_message = _parse_error_message(d.pop("error_message"))
 
 
+        def _parse_waiting(data: object) -> None | WorkflowRunWaiting:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                waiting_type_0 = WorkflowRunWaiting.from_dict(data)
+
+
+
+                return waiting_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | WorkflowRunWaiting, data)
+
+        waiting = _parse_waiting(d.pop("waiting"))
+
+
         created_at = isoparse(d.pop("created_at"))
 
 
@@ -198,6 +230,7 @@ class WorkflowRunDetail:
             version_id=version_id,
             status=status,
             error_message=error_message,
+            waiting=waiting,
             created_at=created_at,
             inputs=inputs,
             outputs=outputs,

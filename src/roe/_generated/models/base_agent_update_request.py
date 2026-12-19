@@ -27,11 +27,14 @@ class BaseAgentUpdateRequest:
             name (str | Unset): New name for the agent. Must not be empty if provided.
             disable_cache (bool | Unset): Whether to disable job cache fetching for this agent.
             cache_failed_jobs (bool | Unset): Whether to cache failed jobs for this agent.
+            learn_from_past_jobs (bool | Unset): Whether the agent learns from its past jobs, for example which sellers
+                share a phone. Off: it gets no lessons found in past jobs. Default true.
      """
 
     name: str | Unset = UNSET
     disable_cache: bool | Unset = UNSET
     cache_failed_jobs: bool | Unset = UNSET
+    learn_from_past_jobs: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -45,6 +48,8 @@ class BaseAgentUpdateRequest:
 
         cache_failed_jobs = self.cache_failed_jobs
 
+        learn_from_past_jobs = self.learn_from_past_jobs
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -56,6 +61,8 @@ class BaseAgentUpdateRequest:
             field_dict["disable_cache"] = disable_cache
         if cache_failed_jobs is not UNSET:
             field_dict["cache_failed_jobs"] = cache_failed_jobs
+        if learn_from_past_jobs is not UNSET:
+            field_dict["learn_from_past_jobs"] = learn_from_past_jobs
 
         return field_dict
 
@@ -70,10 +77,13 @@ class BaseAgentUpdateRequest:
 
         cache_failed_jobs = d.pop("cache_failed_jobs", UNSET)
 
+        learn_from_past_jobs = d.pop("learn_from_past_jobs", UNSET)
+
         base_agent_update_request = cls(
             name=name,
             disable_cache=disable_cache,
             cache_failed_jobs=cache_failed_jobs,
+            learn_from_past_jobs=learn_from_past_jobs,
         )
 
 
