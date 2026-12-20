@@ -97,6 +97,8 @@ from .create_skill_set_version import CreateSkillSetVersion
 from .create_skill_set_version_file_changes_item import CreateSkillSetVersionFileChangesItem
 from .create_skill_set_version_request import CreateSkillSetVersionRequest
 from .create_skill_set_version_request_file_changes_item import CreateSkillSetVersionRequestFileChangesItem
+from .customer_reply_settings import CustomerReplySettings
+from .customer_reply_settings_case_data import CustomerReplySettingsCaseData
 from .dependent_agent_info import DependentAgentInfo
 from .discovery_supported_models_list_response_400 import DiscoverySupportedModelsListResponse400
 from .duplicate_connection_existing import DuplicateConnectionExisting
@@ -106,6 +108,7 @@ from .edit_fields_step_fields import EditFieldsStepFields
 from .error_detail_response import ErrorDetailResponse
 from .for_each_block import ForEachBlock
 from .gate_kind import GateKind
+from .gate_outcome_enum import GateOutcomeEnum
 from .generate_skill_set_version_request import GenerateSkillSetVersionRequest
 from .generate_skill_set_version_response import GenerateSkillSetVersionResponse
 from .health_enum import HealthEnum
@@ -120,6 +123,7 @@ from .list_agent_job_metadata import ListAgentJobMetadata
 from .merge_step import MergeStep
 from .message_response import MessageResponse
 from .mode_enum import ModeEnum
+from .on_enum import OnEnum
 from .operator_enum import OperatorEnum
 from .paginated_base_agent_list import PaginatedBaseAgentList
 from .paginated_connection_list_list import PaginatedConnectionListList
@@ -225,6 +229,7 @@ from .workflow_run_create_request_inputs import WorkflowRunCreateRequestInputs
 from .workflow_run_create_request_metadata import WorkflowRunCreateRequestMetadata
 from .workflow_run_detail import WorkflowRunDetail
 from .workflow_run_status_enum import WorkflowRunStatusEnum
+from .workflow_run_waiting import WorkflowRunWaiting
 from .workflow_version import WorkflowVersion
 from .workflow_version_create_request import WorkflowVersionCreateRequest
 from .workflow_version_detail import WorkflowVersionDetail
@@ -343,6 +348,8 @@ __all__ = (
     "CreateSkillSetVersionFileChangesItem",
     "CreateSkillSetVersionRequest",
     "CreateSkillSetVersionRequestFileChangesItem",
+    "CustomerReplySettings",
+    "CustomerReplySettingsCaseData",
     "DependentAgentInfo",
     "DiscoverySupportedModelsListResponse400",
     "DuplicateConnectionExisting",
@@ -352,6 +359,7 @@ __all__ = (
     "ErrorDetailResponse",
     "ForEachBlock",
     "GateKind",
+    "GateOutcomeEnum",
     "GenerateSkillSetVersionRequest",
     "GenerateSkillSetVersionResponse",
     "HealthEnum",
@@ -366,6 +374,7 @@ __all__ = (
     "MergeStep",
     "MessageResponse",
     "ModeEnum",
+    "OnEnum",
     "OperatorEnum",
     "PaginatedBaseAgentList",
     "PaginatedConnectionListList",
@@ -471,6 +480,7 @@ __all__ = (
     "WorkflowRunCreateRequestMetadata",
     "WorkflowRunDetail",
     "WorkflowRunStatusEnum",
+    "WorkflowRunWaiting",
     "WorkflowsCreateResponse400Type0",
     "WorkflowsCreateResponse400Type1",
     "WorkflowsCreateResponse400Type1ErrorsItem",

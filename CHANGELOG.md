@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.29
+
+Built from roe-main release `1-1-11`.
+
+### Added
+
+- Pass the optional `learn_from_past_jobs` (`bool | None`) to `client.agents.replace()` or `client.agents.update()` to control whether an agent learns from past jobs. The setting is optional on `BaseAgentUpdateRequest` and `PatchedBaseAgentUpdateRequest` and is a required field on `BaseAgent`.
+- Check the required `supports_lessons` field on `AgentVersion` to see whether the engine learns lessons from feedback.
+- Use `GateKind.CUSTOMER_REPLY` (`customer_reply`) for a customer-reply gate, with optional `customer_reply` settings (`CustomerReplySettings`) and `source` on `ApprovalBlock`. The SDK also adds `OnEnum`.
+- Read the required, nullable `waiting` field on `WorkflowRun` and `WorkflowRunDetail` to see what a gate is waiting on. When present, the details are represented by `WorkflowRunWaiting`.
+- Read the required, nullable `verdict` and `case_outcome` fields on `JobGroupSummary` for the final verdict and outcome of a workflow run’s customer-reply case. The `case_outcome` field uses the new `GateOutcomeEnum`.
+
 ## 1.1.28
 
 Built from roe-main release `1-1-10`.

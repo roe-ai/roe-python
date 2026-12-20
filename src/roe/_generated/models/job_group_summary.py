@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.gate_outcome_enum import GateOutcomeEnum
 from ..models.kind_enum import KindEnum
 from typing import cast
 from uuid import UUID
@@ -29,11 +30,21 @@ class JobGroupSummary:
             id (UUID): Pass as `group_id` to list the group's jobs
             kind (KindEnum): * `workflow_run` - workflow_run
                 * `conversation` - conversation
-            label (str): The workflow and short run ID ("Customer review · Run 7c2e91"), or the channel and ticket number
+            label (str): The workflow and short run ID ("Customer review · Run 7c2e91d4"), or the channel and ticket number
                 ("Zendesk #4567")
             job_count (int): The group's jobs for this job's agent
             failed_count (int): How many of those jobs failed
             status_code (int | None): A workflow run's status code
+            verdict (None | str): A workflow run's final verdict, once the wait for customer reply its result comes from has
+                ended
+            case_outcome (GateOutcomeEnum | None): How the case of the wait for customer reply a workflow run's result comes
+                from ended. Null while it waits, for runs without one, and for conversations.
+
+                * `resolved` - resolved
+                * `no_response` - no_response
+                * `round_limit` - round_limit
+                * `cancelled` - cancelled
+                * `expired` - expired
             phase (None | str): A conversation's phase: conversation, investigation_triggered, actioned or auto_closed
             workflow_id (None | UUID):
             workflow_name (None | str):
@@ -48,6 +59,8 @@ class JobGroupSummary:
     job_count: int
     failed_count: int
     status_code: int | None
+    verdict: None | str
+    case_outcome: GateOutcomeEnum | None
     phase: None | str
     workflow_id: None | UUID
     workflow_name: None | str
@@ -73,6 +86,15 @@ class JobGroupSummary:
 
         status_code: int | None
         status_code = self.status_code
+
+        verdict: None | str
+        verdict = self.verdict
+
+        case_outcome: None | str
+        if isinstance(self.case_outcome, GateOutcomeEnum):
+            case_outcome = self.case_outcome.value
+        else:
+            case_outcome = self.case_outcome
 
         phase: None | str
         phase = self.phase
@@ -114,6 +136,8 @@ class JobGroupSummary:
             "job_count": job_count,
             "failed_count": failed_count,
             "status_code": status_code,
+            "verdict": verdict,
+            "case_outcome": case_outcome,
             "phase": phase,
             "workflow_id": workflow_id,
             "workflow_name": workflow_name,
@@ -151,6 +175,32 @@ class JobGroupSummary:
             return cast(int | None, data)
 
         status_code = _parse_status_code(d.pop("status_code"))
+
+
+        def _parse_verdict(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        verdict = _parse_verdict(d.pop("verdict"))
+
+
+        def _parse_case_outcome(data: object) -> GateOutcomeEnum | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                case_outcome_type_0 = GateOutcomeEnum(data)
+
+
+
+                return case_outcome_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GateOutcomeEnum | None, data)
+
+        case_outcome = _parse_case_outcome(d.pop("case_outcome"))
 
 
         def _parse_phase(data: object) -> None | str:
@@ -248,6 +298,8 @@ class JobGroupSummary:
             job_count=job_count,
             failed_count=failed_count,
             status_code=status_code,
+            verdict=verdict,
+            case_outcome=case_outcome,
             phase=phase,
             workflow_id=workflow_id,
             workflow_name=workflow_name,

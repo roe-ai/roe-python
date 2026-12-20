@@ -792,8 +792,8 @@ paths:
                         description: Text to process
                         data_type: text/plain
                       engine_config:
-                        model: gpt-4
-                        temperature: '0.7'
+                        model: gpt-6.2-sol
+                        temperature: '0.0'
                       created_at: '2024-01-15T10:30:00Z'
                       readonly: false
           description: Successfully retrieved list of agent versions.
@@ -857,8 +857,8 @@ paths:
                       description: Text to process
                       data_type: text/plain
                     engine_config:
-                      model: gpt-4
-                      temperature: '0.5'
+                      model: gpt-6.2-sol
+                      temperature: '0.0'
                     created_at: '2024-01-16T14:20:00Z'
                     readonly: false
                     engine_class_id: openai_chat
@@ -1186,7 +1186,7 @@ paths:
                       accepts_multiple_files: null
                     engine_config:
                       text: ${text}
-                      model: gpt-5.5-2026-04-23
+                      model: gpt-6.1-terra
                       instruction: Process the text
                       temperature: '0.0'
                       output_schema: '{"type":"string","description":"The result"}'
@@ -1488,7 +1488,10 @@ paths:
       operationId: agents_jobs_delete_data_create
       description: Delete uploaded inputs from S3, sanitize stored blob data (outputs,
         steps, logs, trace), and delete workflow artifacts for an agent job without
-        removing DB metadata.
+        removing DB metadata. Purging a workflow run's first job ends any approval
+        the run still waits on as expired and deletes the copies of the run's data
+        its approvals keep. It is refused while the run waits on a customer's reply
+        or still runs the steps an approval let through.
       summary: Delete agent job data
       parameters:
       - in: path
@@ -5578,6 +5581,11 @@ components:
           description: True when this engine has a built-in memory profile, so memory
             profiles can be configured on it. Independent of whether memory is currently
             switched on.
+        supports_lessons:
+          type: boolean
+          readOnly: true
+          description: True when this engine learns lessons from feedback; other engines
+            keep memories.
         input_definitions:
           type: array
           items:
@@ -5628,6 +5636,7 @@ components:
       - organization_id
       - post_actions
       - readonly
+      - supports_lessons
       - supports_memory
       - tool_count
       - version_name
@@ -5682,7 +5691,9 @@ components:
       - error
     ApprovalBlock:
       additionalProperties: false
-      description: Steps that run once someone approves the agent step just before.
+      description: |-
+        Steps that run once the gate opens on an agent step's result: the step
+        just before, or the one ``source`` names.
       properties:
         id:
           maxLength: 200
@@ -5695,6 +5706,18 @@ components:
         approval:
           $ref: '#/components/schemas/GateKind'
           default: manual
+        source:
+          anyOf:
+          - maxLength: 200
+            pattern: ^[A-Za-z_]\w*$
+            type: string
+          - type: 'null'
+          default: null
+        customer_reply:
+          anyOf:
+          - $ref: '#/components/schemas/CustomerReplySettings'
+          - type: 'null'
+          default: null
         steps:
           items:
             discriminator:
@@ -5764,6 +5787,12 @@ components:
         cache_failed_jobs:
           type: boolean
           description: Whether to cache failed jobs for this agent.
+        learn_from_past_jobs:
+          type: boolean
+          readOnly: true
+          description: 'Whether the agent learns from its past jobs, for example which
+            sellers share a phone. Off: it gets no lessons found in past jobs. Default
+            true.'
         organization_id:
           type: string
           format: uuid
@@ -5814,6 +5843,7 @@ components:
       - engine_name
       - id
       - job_count
+      - learn_from_past_jobs
       - most_recent_job
       - name
       - organization_id
@@ -5869,6 +5899,11 @@ components:
         cache_failed_jobs:
           type: boolean
           description: Whether to cache failed jobs for this agent.
+        learn_from_past_jobs:
+          type: boolean
+          description: 'Whether the agent learns from its past jobs, for example which
+            sellers share a phone. Off: it gets no lessons found in past jobs. Default
+            true.'
     ColorEnum:
       enum:
       - blue
@@ -6638,6 +6673,41 @@ components:
           description: The complete file set for this new version.
       required:
       - files
+    CustomerReplySettings:
+      additionalProperties: false
+      description: Where a customer_reply gate waits, and when it stops waiting.
+      properties:
+        conversation_id:
+          type: string
+        support_agent_id:
+          type: string
+        case_data:
+          additionalProperties:
+            type: string
+          type: object
+        wait_days:
+          default: 7
+          maximum: 90
+          minimum: 1
+          type: integer
+        round_limit:
+          default: 3
+          maximum: 10
+          minimum: 1
+          type: integer
+        keep_waiting:
+          items:
+            type: string
+          type: array
+        undecided_verdict:
+          anyOf:
+          - type: string
+          - type: 'null'
+          default: null
+      required:
+      - conversation_id
+      - support_agent_id
+      type: object
     DependentAgentInfo:
       type: object
       description: An agent version that references a policy (see get_agents_using_policy).
@@ -6764,12 +6834,28 @@ components:
       type: object
     GateKind:
       description: |-
-        What opens a gate: an org admin's explicit approval (manual) or the
-        reviewer's verdict decision on the source agent's result (feedback).
+        What opens a gate: an org admin's explicit approval (manual), the
+        reviewer's verdict decision on the source agent's result (feedback), or a
+        customer's case decided over a support conversation (customer_reply).
       enum:
       - manual
       - feedback
+      - customer_reply
       type: string
+    GateOutcomeEnum:
+      enum:
+      - resolved
+      - no_response
+      - round_limit
+      - cancelled
+      - expired
+      type: string
+      description: |-
+        * `resolved` - resolved
+        * `no_response` - no_response
+        * `round_limit` - round_limit
+        * `cancelled` - cancelled
+        * `expired` - expired
     GenerateSkillSetVersionRequest:
       type: object
       description: |-
@@ -6968,7 +7054,7 @@ components:
             * `conversation` - conversation
         label:
           type: string
-          description: 'The workflow and short run ID ("Customer review · Run 7c2e91"),
+          description: 'The workflow and short run ID ("Customer review · Run 7c2e91d4"),
             or the channel and ticket number ("Zendesk #4567")'
         job_count:
           type: integer
@@ -6981,6 +7067,24 @@ components:
           - integer
           - 'null'
           description: A workflow run's status code
+        verdict:
+          type:
+          - string
+          - 'null'
+          description: A workflow run's final verdict, once the wait for customer
+            reply its result comes from has ended
+        case_outcome:
+          description: |-
+            How the case of the wait for customer reply a workflow run's result comes from ended. Null while it waits, for runs without one, and for conversations.
+
+            * `resolved` - resolved
+            * `no_response` - no_response
+            * `round_limit` - round_limit
+            * `cancelled` - cancelled
+            * `expired` - expired
+          oneOf:
+          - $ref: '#/components/schemas/GateOutcomeEnum'
+          - type: 'null'
         phase:
           type:
           - string
@@ -7013,6 +7117,7 @@ components:
           format: uuid
           description: The support agent whose conversation it is
       required:
+      - case_outcome
       - failed_count
       - id
       - job_count
@@ -7023,6 +7128,7 @@ components:
       - session_id
       - status_code
       - support_agent_id
+      - verdict
       - workflow_id
       - workflow_name
     JobInput:
@@ -7207,6 +7313,16 @@ components:
       - append
       - combine
       type: string
+    OnEnum:
+      enum:
+      - approval
+      - review
+      - customer_reply
+      type: string
+      description: |-
+        * `approval` - approval
+        * `review` - review
+        * `customer_reply` - customer_reply
     OperatorEnum:
       enum:
       - equals
@@ -7517,6 +7633,11 @@ components:
         cache_failed_jobs:
           type: boolean
           description: Whether to cache failed jobs for this agent.
+        learn_from_past_jobs:
+          type: boolean
+          description: 'Whether the agent learns from its past jobs, for example which
+            sellers share a phone. Off: it gets no lessons found in past jobs. Default
+            true.'
     PatchedUpdateConnectionRequest:
       type: object
       description: |-
@@ -8915,11 +9036,25 @@ components:
           - 'null'
           format: uuid
         status:
-          $ref: '#/components/schemas/WorkflowRunStatusEnum'
+          allOf:
+          - $ref: '#/components/schemas/WorkflowRunStatusEnum'
+          description: |-
+            A run paused at a gate is running until the part after the gate finishes; waiting says what it waits on.
+
+            * `pending` - pending
+            * `running` - running
+            * `succeeded` - succeeded
+            * `failed` - failed
+            * `cancelled` - cancelled
         error_message:
           type:
           - string
           - 'null'
+        waiting:
+          oneOf:
+          - $ref: '#/components/schemas/WorkflowRunWaiting'
+          - type: 'null'
+          description: 'Set while a gate holds part of the run: what it waits on.'
         created_at:
           type: string
           format: date-time
@@ -8929,6 +9064,7 @@ components:
       - id
       - status
       - version_id
+      - waiting
       - workflow_id
     WorkflowRunBatch:
       type: object
@@ -8991,11 +9127,25 @@ components:
           - 'null'
           format: uuid
         status:
-          $ref: '#/components/schemas/WorkflowRunStatusEnum'
+          allOf:
+          - $ref: '#/components/schemas/WorkflowRunStatusEnum'
+          description: |-
+            A run paused at a gate is running until the part after the gate finishes; waiting says what it waits on.
+
+            * `pending` - pending
+            * `running` - running
+            * `succeeded` - succeeded
+            * `failed` - failed
+            * `cancelled` - cancelled
         error_message:
           type:
           - string
           - 'null'
+        waiting:
+          oneOf:
+          - $ref: '#/components/schemas/WorkflowRunWaiting'
+          - type: 'null'
+          description: 'Set while a gate holds part of the run: what it waits on.'
         created_at:
           type: string
           format: date-time
@@ -9005,7 +9155,10 @@ components:
           - array
           - 'null'
           items: {}
-          description: The result step's output, once the run has finished.
+          description: 'The result step''s output, once the run has finished. When
+            the result is a Wait for customer reply step: the final review plus how
+            the wait ended (outcome) once the case is decided, or the review it waits
+            on when the case never went to the customer.'
         steps:
           type: array
           items:
@@ -9019,6 +9172,7 @@ components:
       - status
       - steps
       - version_id
+      - waiting
       - workflow_id
     WorkflowRunStatusEnum:
       enum:
@@ -9034,6 +9188,44 @@ components:
         * `succeeded` - succeeded
         * `failed` - failed
         * `cancelled` - cancelled
+    WorkflowRunWaiting:
+      type: object
+      properties:
+        'on':
+          allOf:
+          - $ref: '#/components/schemas/OnEnum'
+          description: |-
+            What the run waits on: a person's approval, a reviewer's verdict, or a customer's reply.
+
+            * `approval` - approval
+            * `review` - review
+            * `customer_reply` - customer_reply
+        since:
+          type: string
+          format: date-time
+          description: When it started waiting.
+        gate_id:
+          type: string
+          format: uuid
+          description: The gate holding the run.
+        session_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: 'For a customer reply: the support conversation, once it exists.'
+        support_agent_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: 'For a customer reply: the support agent handling the conversation.'
+      required:
+      - gate_id
+      - 'on'
+      - session_id
+      - since
+      - support_agent_id
     WorkflowVersion:
       type: object
       properties:

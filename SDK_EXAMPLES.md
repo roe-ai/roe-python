@@ -36,7 +36,7 @@ result = client.agents.create(
     name="name",  # required
     engine_class_id="engine_class_id",  # required
     input_definitions=[{"key": "text", "data_type": "text/plain"}],  # optional
-    engine_config={"model": "gpt-5.5-2026-04-23"},  # optional
+    engine_config={"model": "gpt-6.2-sol"},  # optional
     version_name="version_name",  # optional
     description="description",  # optional
 )
@@ -304,6 +304,7 @@ result = client.agents.update(
     name="name",  # optional
     disable_cache=True,  # optional
     cache_failed_jobs=True,  # optional
+    learn_from_past_jobs=True,  # optional
 )
 ```
 
@@ -321,6 +322,7 @@ result = client.agents.replace(
     name="name",  # optional
     disable_cache=True,  # optional
     cache_failed_jobs=True,  # optional
+    learn_from_past_jobs=True,  # optional
 )
 ```
 
@@ -401,7 +403,7 @@ client = RoeClient()
 result = client.agents.versions.create(
     agent_id="agent_id",  # required
     input_definitions=[{"key": "text", "data_type": "text/plain"}],  # optional
-    engine_config={"model": "gpt-5.5-2026-04-23"},  # optional
+    engine_config={"model": "gpt-6.2-sol"},  # optional
     version_name="version_name",  # optional
     description="description",  # optional
 )

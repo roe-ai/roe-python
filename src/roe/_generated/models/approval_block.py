@@ -16,6 +16,7 @@ from typing import Literal, cast
 if TYPE_CHECKING:
   from ..models.agent_step import AgentStep
   from ..models.connection_step import ConnectionStep
+  from ..models.customer_reply_settings import CustomerReplySettings
   from ..models.edit_fields_step import EditFieldsStep
   from ..models.for_each_block import ForEachBlock
   from ..models.if_block import IfBlock
@@ -32,21 +33,27 @@ T = TypeVar("T", bound="ApprovalBlock")
 
 @_attrs_define
 class ApprovalBlock:
-    """ Steps that run once someone approves the agent step just before.
+    """ Steps that run once the gate opens on an agent step's result: the step
+    just before, or the one ``source`` names.
 
         Attributes:
             id (str):
             kind (Literal['approval']):  Default: 'approval'.
             steps (list[AgentStep | ApprovalBlock | ConnectionStep | EditFieldsStep | ForEachBlock | IfBlock | MergeStep |
                 ParallelBlock]):
-            approval (GateKind | Unset): What opens a gate: an org admin's explicit approval (manual) or the
-                reviewer's verdict decision on the source agent's result (feedback).
+            approval (GateKind | Unset): What opens a gate: an org admin's explicit approval (manual), the
+                reviewer's verdict decision on the source agent's result (feedback), or a
+                customer's case decided over a support conversation (customer_reply).
+            source (None | str | Unset):
+            customer_reply (CustomerReplySettings | None | Unset):
      """
 
     id: str
     steps: list[AgentStep | ApprovalBlock | ConnectionStep | EditFieldsStep | ForEachBlock | IfBlock | MergeStep | ParallelBlock]
     kind: Literal['approval'] = 'approval'
     approval: GateKind | Unset = UNSET
+    source: None | str | Unset = UNSET
+    customer_reply: CustomerReplySettings | None | Unset = UNSET
 
 
 
@@ -55,6 +62,7 @@ class ApprovalBlock:
     def to_dict(self) -> dict[str, Any]:
         from ..models.agent_step import AgentStep
         from ..models.connection_step import ConnectionStep
+        from ..models.customer_reply_settings import CustomerReplySettings
         from ..models.edit_fields_step import EditFieldsStep
         from ..models.for_each_block import ForEachBlock
         from ..models.if_block import IfBlock
@@ -93,6 +101,20 @@ class ApprovalBlock:
             approval = self.approval.value
 
 
+        source: None | str | Unset
+        if isinstance(self.source, Unset):
+            source = UNSET
+        else:
+            source = self.source
+
+        customer_reply: dict[str, Any] | None | Unset
+        if isinstance(self.customer_reply, Unset):
+            customer_reply = UNSET
+        elif isinstance(self.customer_reply, CustomerReplySettings):
+            customer_reply = self.customer_reply.to_dict()
+        else:
+            customer_reply = self.customer_reply
+
 
         field_dict: dict[str, Any] = {}
 
@@ -103,6 +125,10 @@ class ApprovalBlock:
         })
         if approval is not UNSET:
             field_dict["approval"] = approval
+        if source is not UNSET:
+            field_dict["source"] = source
+        if customer_reply is not UNSET:
+            field_dict["customer_reply"] = customer_reply
 
         return field_dict
 
@@ -112,6 +138,7 @@ class ApprovalBlock:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.agent_step import AgentStep
         from ..models.connection_step import ConnectionStep
+        from ..models.customer_reply_settings import CustomerReplySettings
         from ..models.edit_fields_step import EditFieldsStep
         from ..models.for_each_block import ForEachBlock
         from ..models.if_block import IfBlock
@@ -221,11 +248,43 @@ class ApprovalBlock:
 
 
 
+        def _parse_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        source = _parse_source(d.pop("source", UNSET))
+
+
+        def _parse_customer_reply(data: object) -> CustomerReplySettings | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                customer_reply_type_0 = CustomerReplySettings.from_dict(data)
+
+
+
+                return customer_reply_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CustomerReplySettings | None | Unset, data)
+
+        customer_reply = _parse_customer_reply(d.pop("customer_reply", UNSET))
+
+
         approval_block = cls(
             id=id,
             kind=kind,
             steps=steps,
             approval=approval,
+            source=source,
+            customer_reply=customer_reply,
         )
 
         return approval_block
