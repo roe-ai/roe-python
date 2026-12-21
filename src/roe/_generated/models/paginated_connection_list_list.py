@@ -43,7 +43,7 @@ class PaginatedConnectionListList:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.connection_list import ConnectionList
+        from ..models.connection_list import ConnectionList # noqa: PLC0415
         count = self.count
 
         results = []
@@ -83,7 +83,7 @@ class PaginatedConnectionListList:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.connection_list import ConnectionList
+        from ..models.connection_list import ConnectionList # noqa: PLC0415
         d = dict(src_dict)
         count = d.pop("count")
 

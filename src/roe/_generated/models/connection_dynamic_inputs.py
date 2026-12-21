@@ -20,8 +20,7 @@ T = TypeVar("T", bound="ConnectionDynamicInputs")
 
 @_attrs_define
 class ConnectionDynamicInputs:
-    """ 
-     """
+    
 
     additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 

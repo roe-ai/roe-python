@@ -8,7 +8,6 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
@@ -67,7 +66,7 @@ class ConnectionsTestCredentialsCreateResponse400Type0:
 
         message = d.pop("message")
 
-        tested_at = isoparse(d.pop("tested_at"))
+        tested_at = datetime.datetime.fromisoformat(d.pop("tested_at"))
 
 
 

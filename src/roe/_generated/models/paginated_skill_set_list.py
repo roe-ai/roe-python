@@ -43,7 +43,7 @@ class PaginatedSkillSetList:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.skill_set import SkillSet
+        from ..models.skill_set import SkillSet # noqa: PLC0415
         count = self.count
 
         results = []
@@ -83,7 +83,7 @@ class PaginatedSkillSetList:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.skill_set import SkillSet
+        from ..models.skill_set import SkillSet # noqa: PLC0415
         d = dict(src_dict)
         count = d.pop("count")
 

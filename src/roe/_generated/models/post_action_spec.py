@@ -47,7 +47,7 @@ class PostActionSpec:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.post_action_spec_param_mappings import PostActionSpecParamMappings
+        from ..models.post_action_spec_param_mappings import PostActionSpecParamMappings # noqa: PLC0415
         name = self.name
 
         connection_id = str(self.connection_id)
@@ -77,7 +77,7 @@ class PostActionSpec:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.post_action_spec_param_mappings import PostActionSpecParamMappings
+        from ..models.post_action_spec_param_mappings import PostActionSpecParamMappings # noqa: PLC0415
         d = dict(src_dict)
         name = d.pop("name")
 

@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class StepRunDeliveryEnum(str, Enum):
+class StepRunDeliveryEnum(StrEnum):
     SENDING = "sending"
     SENT = "sent"
     UNKNOWN = "unknown"

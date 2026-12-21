@@ -44,7 +44,7 @@ class ConnectionUpdateConflictResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.duplicate_connection_existing import DuplicateConnectionExisting
+        from ..models.duplicate_connection_existing import DuplicateConnectionExisting # noqa: PLC0415
         error = self.error
 
         existing_connection: dict[str, Any] | Unset = UNSET
@@ -70,7 +70,7 @@ class ConnectionUpdateConflictResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.duplicate_connection_existing import DuplicateConnectionExisting
+        from ..models.duplicate_connection_existing import DuplicateConnectionExisting # noqa: PLC0415
         d = dict(src_dict)
         error = d.pop("error")
 

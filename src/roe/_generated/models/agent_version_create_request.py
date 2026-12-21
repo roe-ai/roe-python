@@ -50,7 +50,7 @@ class AgentVersionCreateRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.post_action_spec_request import PostActionSpecRequest
+        from ..models.post_action_spec_request import PostActionSpecRequest # noqa: PLC0415
         version_name = self.version_name
 
         description: None | str | Unset
@@ -94,7 +94,7 @@ class AgentVersionCreateRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.post_action_spec_request import PostActionSpecRequest
+        from ..models.post_action_spec_request import PostActionSpecRequest # noqa: PLC0415
         d = dict(src_dict)
         version_name = d.pop("version_name", UNSET)
 

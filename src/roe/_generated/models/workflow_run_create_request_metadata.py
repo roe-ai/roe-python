@@ -20,8 +20,7 @@ T = TypeVar("T", bound="WorkflowRunCreateRequestMetadata")
 
 @_attrs_define
 class WorkflowRunCreateRequestMetadata:
-    """ 
-     """
+    
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

@@ -49,7 +49,7 @@ class CustomerReplySettings:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.customer_reply_settings_case_data import CustomerReplySettingsCaseData
+        from ..models.customer_reply_settings_case_data import CustomerReplySettingsCaseData # noqa: PLC0415
         conversation_id = self.conversation_id
 
         support_agent_id = self.support_agent_id
@@ -98,7 +98,7 @@ class CustomerReplySettings:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.customer_reply_settings_case_data import CustomerReplySettingsCaseData
+        from ..models.customer_reply_settings_case_data import CustomerReplySettingsCaseData # noqa: PLC0415
         d = dict(src_dict)
         conversation_id = d.pop("conversation_id")
 

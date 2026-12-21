@@ -39,7 +39,7 @@ class WorkflowsCreateResponse400Type1:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.workflows_create_response_400_type_1_errors_item import WorkflowsCreateResponse400Type1ErrorsItem
+        from ..models.workflows_create_response_400_type_1_errors_item import WorkflowsCreateResponse400Type1ErrorsItem # noqa: PLC0415
         detail = self.detail
 
         errors = []
@@ -63,7 +63,7 @@ class WorkflowsCreateResponse400Type1:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workflows_create_response_400_type_1_errors_item import WorkflowsCreateResponse400Type1ErrorsItem
+        from ..models.workflows_create_response_400_type_1_errors_item import WorkflowsCreateResponse400Type1ErrorsItem # noqa: PLC0415
         d = dict(src_dict)
         detail = d.pop("detail")
 

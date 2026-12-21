@@ -21,8 +21,7 @@ T = TypeVar("T", bound="ConnectorMetadataDynamicInputFields")
 
 @_attrs_define
 class ConnectorMetadataDynamicInputFields:
-    """ 
-     """
+    
 
     additional_properties: dict[str, list[str]] = _attrs_field(init=False, factory=dict)
 

@@ -49,8 +49,8 @@ class CreateSkillSetVersionRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.create_skill_set_version_request_file_changes_item import CreateSkillSetVersionRequestFileChangesItem
-        from ..models.skill_file_request import SkillFileRequest
+        from ..models.create_skill_set_version_request_file_changes_item import CreateSkillSetVersionRequestFileChangesItem # noqa: PLC0415
+        from ..models.skill_file_request import SkillFileRequest # noqa: PLC0415
         files = []
         for files_item_data in self.files:
             files_item = files_item_data.to_dict()
@@ -96,8 +96,8 @@ class CreateSkillSetVersionRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.create_skill_set_version_request_file_changes_item import CreateSkillSetVersionRequestFileChangesItem
-        from ..models.skill_file_request import SkillFileRequest
+        from ..models.create_skill_set_version_request_file_changes_item import CreateSkillSetVersionRequestFileChangesItem # noqa: PLC0415
+        from ..models.skill_file_request import SkillFileRequest # noqa: PLC0415
         d = dict(src_dict)
         files = []
         _files = d.pop("files")

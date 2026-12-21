@@ -47,7 +47,7 @@ class AgentStep:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.agent_step_input_mapping import AgentStepInputMapping
+        from ..models.agent_step_input_mapping import AgentStepInputMapping # noqa: PLC0415
         id = self.id
 
         kind = self.kind
@@ -86,7 +86,7 @@ class AgentStep:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_step_input_mapping import AgentStepInputMapping
+        from ..models.agent_step_input_mapping import AgentStepInputMapping # noqa: PLC0415
         d = dict(src_dict)
         id = d.pop("id")
 

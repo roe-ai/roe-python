@@ -13,7 +13,6 @@ from ...models.agents_list_tags_match import AgentsListTagsMatch
 from ...models.error_detail_response import ErrorDetailResponse
 from ...models.paginated_base_agent_list import PaginatedBaseAgentList
 from ...types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime

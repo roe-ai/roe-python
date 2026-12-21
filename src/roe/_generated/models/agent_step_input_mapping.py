@@ -20,8 +20,7 @@ T = TypeVar("T", bound="AgentStepInputMapping")
 
 @_attrs_define
 class AgentStepInputMapping:
-    """ 
-     """
+    
 
     additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 

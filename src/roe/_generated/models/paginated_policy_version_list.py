@@ -43,7 +43,7 @@ class PaginatedPolicyVersionList:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.policy_version import PolicyVersion
+        from ..models.policy_version import PolicyVersion # noqa: PLC0415
         count = self.count
 
         results = []
@@ -83,7 +83,7 @@ class PaginatedPolicyVersionList:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.policy_version import PolicyVersion
+        from ..models.policy_version import PolicyVersion # noqa: PLC0415
         d = dict(src_dict)
         count = d.pop("count")
 

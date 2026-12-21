@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class LifecycleEnum(str, Enum):
+class LifecycleEnum(StrEnum):
     ACTIVE = "active"
     ARCHIVED = "archived"
     DISCONNECTED = "disconnected"

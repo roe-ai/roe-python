@@ -41,7 +41,7 @@ class SupportedLLMModelList:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.supported_llm_model import SupportedLLMModel
+        from ..models.supported_llm_model import SupportedLLMModel # noqa: PLC0415
         models = []
         for models_item_data in self.models:
             models_item = models_item_data.to_dict()
@@ -68,7 +68,7 @@ class SupportedLLMModelList:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.supported_llm_model import SupportedLLMModel
+        from ..models.supported_llm_model import SupportedLLMModel # noqa: PLC0415
         d = dict(src_dict)
         models = []
         _models = d.pop("models")

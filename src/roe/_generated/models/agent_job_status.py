@@ -9,7 +9,6 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime
@@ -119,7 +118,7 @@ class AgentJobStatus:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                created_at_type_0 = isoparse(data)
+                created_at_type_0 = datetime.datetime.fromisoformat(data)
 
 
 
@@ -137,7 +136,7 @@ class AgentJobStatus:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_updated_at_type_0 = isoparse(data)
+                last_updated_at_type_0 = datetime.datetime.fromisoformat(data)
 
 
 

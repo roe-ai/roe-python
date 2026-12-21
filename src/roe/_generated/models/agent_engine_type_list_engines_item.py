@@ -20,8 +20,7 @@ T = TypeVar("T", bound="AgentEngineTypeListEnginesItem")
 
 @_attrs_define
 class AgentEngineTypeListEnginesItem:
-    """ 
-     """
+    
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

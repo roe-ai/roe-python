@@ -9,7 +9,6 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime
@@ -61,7 +60,7 @@ class WorkflowVersionDetail:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.workflow_definition import WorkflowDefinition
+        from ..models.workflow_definition import WorkflowDefinition # noqa: PLC0415
         id = str(self.id)
 
         workflow_id = str(self.workflow_id)
@@ -128,7 +127,7 @@ class WorkflowVersionDetail:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workflow_definition import WorkflowDefinition
+        from ..models.workflow_definition import WorkflowDefinition # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -192,7 +191,7 @@ class WorkflowVersionDetail:
         if isinstance(_created_at,  Unset):
             created_at = UNSET
         else:
-            created_at = isoparse(_created_at)
+            created_at = datetime.datetime.fromisoformat(_created_at)
 
 
 

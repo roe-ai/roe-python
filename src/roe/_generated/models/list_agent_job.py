@@ -10,7 +10,6 @@ from ..types import UNSET, Unset
 
 from ..models.review_state_enum import ReviewStateEnum
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime
@@ -82,13 +81,13 @@ class ListAgentJob:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.agent_job_evaluation import AgentJobEvaluation
-        from ..models.agent_job_feedback_nested import AgentJobFeedbackNested
-        from ..models.job_group_summary import JobGroupSummary
-        from ..models.job_input import JobInput
-        from ..models.list_agent_job_metadata import ListAgentJobMetadata
-        from ..models.public_agent_job_status_event import PublicAgentJobStatusEvent
-        from ..models.user_info import UserInfo
+        from ..models.agent_job_evaluation import AgentJobEvaluation # noqa: PLC0415
+        from ..models.agent_job_feedback_nested import AgentJobFeedbackNested # noqa: PLC0415
+        from ..models.job_group_summary import JobGroupSummary # noqa: PLC0415
+        from ..models.job_input import JobInput # noqa: PLC0415
+        from ..models.list_agent_job_metadata import ListAgentJobMetadata # noqa: PLC0415
+        from ..models.public_agent_job_status_event import PublicAgentJobStatusEvent # noqa: PLC0415
+        from ..models.user_info import UserInfo # noqa: PLC0415
         id = str(self.id)
 
         agent_version_id: None | str
@@ -187,13 +186,13 @@ class ListAgentJob:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_job_evaluation import AgentJobEvaluation
-        from ..models.agent_job_feedback_nested import AgentJobFeedbackNested
-        from ..models.job_group_summary import JobGroupSummary
-        from ..models.job_input import JobInput
-        from ..models.list_agent_job_metadata import ListAgentJobMetadata
-        from ..models.public_agent_job_status_event import PublicAgentJobStatusEvent
-        from ..models.user_info import UserInfo
+        from ..models.agent_job_evaluation import AgentJobEvaluation # noqa: PLC0415
+        from ..models.agent_job_feedback_nested import AgentJobFeedbackNested # noqa: PLC0415
+        from ..models.job_group_summary import JobGroupSummary # noqa: PLC0415
+        from ..models.job_input import JobInput # noqa: PLC0415
+        from ..models.list_agent_job_metadata import ListAgentJobMetadata # noqa: PLC0415
+        from ..models.public_agent_job_status_event import PublicAgentJobStatusEvent # noqa: PLC0415
+        from ..models.user_info import UserInfo # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -238,12 +237,12 @@ class ListAgentJob:
 
         status_code = d.pop("status_code")
 
-        created_at = isoparse(d.pop("created_at"))
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
 
 
 
-        last_updated_at = isoparse(d.pop("last_updated_at"))
+        last_updated_at = datetime.datetime.fromisoformat(d.pop("last_updated_at"))
 
 
 

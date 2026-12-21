@@ -43,7 +43,7 @@ class WorkflowCreateRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.workflow_definition_request import WorkflowDefinitionRequest
+        from ..models.workflow_definition_request import WorkflowDefinitionRequest # noqa: PLC0415
         name = self.name
 
         definition = self.definition.to_dict()
@@ -70,7 +70,7 @@ class WorkflowCreateRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workflow_definition_request import WorkflowDefinitionRequest
+        from ..models.workflow_definition_request import WorkflowDefinitionRequest # noqa: PLC0415
         d = dict(src_dict)
         name = d.pop("name")
 

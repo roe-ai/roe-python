@@ -42,7 +42,7 @@ class AgentEngineTypeList:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.agent_engine_type_list_engines_item import AgentEngineTypeListEnginesItem
+        from ..models.agent_engine_type_list_engines_item import AgentEngineTypeListEnginesItem # noqa: PLC0415
         engine_types = self.engine_types
 
 
@@ -71,7 +71,7 @@ class AgentEngineTypeList:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_engine_type_list_engines_item import AgentEngineTypeListEnginesItem
+        from ..models.agent_engine_type_list_engines_item import AgentEngineTypeListEnginesItem # noqa: PLC0415
         d = dict(src_dict)
         engine_types = cast(list[str], d.pop("engine_types"))
 

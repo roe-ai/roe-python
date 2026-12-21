@@ -39,7 +39,7 @@ class Table:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.table_column import TableColumn
+        from ..models.table_column import TableColumn # noqa: PLC0415
         name = self.name
 
         columns = []
@@ -63,7 +63,7 @@ class Table:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.table_column import TableColumn
+        from ..models.table_column import TableColumn # noqa: PLC0415
         d = dict(src_dict)
         name = d.pop("name")
 

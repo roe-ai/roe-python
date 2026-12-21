@@ -40,7 +40,7 @@ class WorkflowRunBatchCreateRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.workflow_run_batch_create_request_inputs_item import WorkflowRunBatchCreateRequestInputsItem
+        from ..models.workflow_run_batch_create_request_inputs_item import WorkflowRunBatchCreateRequestInputsItem # noqa: PLC0415
         inputs = []
         for inputs_item_data in self.inputs:
             inputs_item = inputs_item_data.to_dict()
@@ -67,7 +67,7 @@ class WorkflowRunBatchCreateRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workflow_run_batch_create_request_inputs_item import WorkflowRunBatchCreateRequestInputsItem
+        from ..models.workflow_run_batch_create_request_inputs_item import WorkflowRunBatchCreateRequestInputsItem # noqa: PLC0415
         d = dict(src_dict)
         inputs = []
         _inputs = d.pop("inputs")

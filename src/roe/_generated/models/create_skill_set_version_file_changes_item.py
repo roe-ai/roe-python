@@ -20,8 +20,7 @@ T = TypeVar("T", bound="CreateSkillSetVersionFileChangesItem")
 
 @_attrs_define
 class CreateSkillSetVersionFileChangesItem:
-    """ 
-     """
+    
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

@@ -46,8 +46,8 @@ class WorkflowRunCreateRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.workflow_run_create_request_inputs import WorkflowRunCreateRequestInputs
-        from ..models.workflow_run_create_request_metadata import WorkflowRunCreateRequestMetadata
+        from ..models.workflow_run_create_request_inputs import WorkflowRunCreateRequestInputs # noqa: PLC0415
+        from ..models.workflow_run_create_request_metadata import WorkflowRunCreateRequestMetadata # noqa: PLC0415
         inputs: dict[str, Any] | Unset = UNSET
         if not isinstance(self.inputs, Unset):
             inputs = self.inputs.to_dict()
@@ -82,8 +82,8 @@ class WorkflowRunCreateRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workflow_run_create_request_inputs import WorkflowRunCreateRequestInputs
-        from ..models.workflow_run_create_request_metadata import WorkflowRunCreateRequestMetadata
+        from ..models.workflow_run_create_request_inputs import WorkflowRunCreateRequestInputs # noqa: PLC0415
+        from ..models.workflow_run_create_request_metadata import WorkflowRunCreateRequestMetadata # noqa: PLC0415
         d = dict(src_dict)
         _inputs = d.pop("inputs", UNSET)
         inputs: WorkflowRunCreateRequestInputs | Unset

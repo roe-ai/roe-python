@@ -20,8 +20,7 @@ T = TypeVar("T", bound="EditFieldsStepFields")
 
 @_attrs_define
 class EditFieldsStepFields:
-    """ 
-     """
+    
 
     additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 

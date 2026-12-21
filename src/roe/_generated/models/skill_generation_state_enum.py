@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class SkillGenerationStateEnum(str, Enum):
+class SkillGenerationStateEnum(StrEnum):
     FAILED = "failed"
     GENERATING = "generating"
 

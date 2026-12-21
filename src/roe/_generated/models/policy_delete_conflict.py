@@ -39,7 +39,7 @@ class PolicyDeleteConflict:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.dependent_agent_info import DependentAgentInfo
+        from ..models.dependent_agent_info import DependentAgentInfo # noqa: PLC0415
         error = self.error
 
         dependent_agents = []
@@ -63,7 +63,7 @@ class PolicyDeleteConflict:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.dependent_agent_info import DependentAgentInfo
+        from ..models.dependent_agent_info import DependentAgentInfo # noqa: PLC0415
         d = dict(src_dict)
         error = d.pop("error")
 

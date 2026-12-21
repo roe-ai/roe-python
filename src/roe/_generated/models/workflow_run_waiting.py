@@ -9,7 +9,6 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.on_enum import OnEnum
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime
@@ -89,7 +88,7 @@ class WorkflowRunWaiting:
 
 
 
-        since = isoparse(d.pop("since"))
+        since = datetime.datetime.fromisoformat(d.pop("since"))
 
 
 

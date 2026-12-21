@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class AgentsJobsListOrderingItem(str, Enum):
+class AgentsJobsListOrderingItem(StrEnum):
     AGENT_VERSION_NAME = "agent_version_name"
     COST = "cost"
     CREATED_AT = "created_at"

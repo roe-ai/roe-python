@@ -20,8 +20,7 @@ T = TypeVar("T", bound="SkillSetsGenerateVersionResponse400")
 
 @_attrs_define
 class SkillSetsGenerateVersionResponse400:
-    """ 
-     """
+    
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

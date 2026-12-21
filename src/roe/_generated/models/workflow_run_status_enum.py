@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class WorkflowRunStatusEnum(str, Enum):
+class WorkflowRunStatusEnum(StrEnum):
     CANCELLED = "cancelled"
     FAILED = "failed"
     PENDING = "pending"

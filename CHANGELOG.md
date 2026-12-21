@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The SDK now requires Python 3.11 or newer. Python 3.10 reached end of life in October 2026, and 1.1.29 is the last release that runs on it.
+
 ## 1.1.29
 
 Built from roe-main release `1-1-11`.

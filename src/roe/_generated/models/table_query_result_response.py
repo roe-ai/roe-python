@@ -64,8 +64,8 @@ class TableQueryResultResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.table_query_result_response_columns_item import TableQueryResultResponseColumnsItem
-        from ..models.table_query_result_response_rows_item import TableQueryResultResponseRowsItem
+        from ..models.table_query_result_response_columns_item import TableQueryResultResponseColumnsItem # noqa: PLC0415
+        from ..models.table_query_result_response_rows_item import TableQueryResultResponseRowsItem # noqa: PLC0415
         table_query_id = str(self.table_query_id)
 
         status = self.status.value
@@ -126,8 +126,8 @@ class TableQueryResultResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.table_query_result_response_columns_item import TableQueryResultResponseColumnsItem
-        from ..models.table_query_result_response_rows_item import TableQueryResultResponseRowsItem
+        from ..models.table_query_result_response_columns_item import TableQueryResultResponseColumnsItem # noqa: PLC0415
+        from ..models.table_query_result_response_rows_item import TableQueryResultResponseRowsItem # noqa: PLC0415
         d = dict(src_dict)
         table_query_id = UUID(d.pop("table_query_id"))
 

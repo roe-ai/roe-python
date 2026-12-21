@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class ModeEnum(str, Enum):
+class ModeEnum(StrEnum):
     APPEND = "append"
     COMBINE = "combine"
 

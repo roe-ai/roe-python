@@ -20,8 +20,7 @@ T = TypeVar("T", bound="CustomerReplySettingsCaseData")
 
 @_attrs_define
 class CustomerReplySettingsCaseData:
-    """ 
-     """
+    
 
     additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 

@@ -83,7 +83,13 @@ class TablesAPI:
                 with_headers=with_headers,
                 organization_id=resolved_org,
             )
-            response = upload_table.sync_detailed(client=self._raw, body=body)
+            request = upload_table._get_kwargs(body=body)
+            # The generated header fixes the boundary; let httpx pick one.
+            request["headers"].pop("Content-Type", None)
+            response = upload_table._build_response(
+                client=self._raw,
+                response=self._raw.get_httpx_client().request(**request),
+            )
             translate_response(response)
             if not isinstance(response.parsed, TableUploadResponse):
                 raise RoeAPIException("table upload returned an empty response")

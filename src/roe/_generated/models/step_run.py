@@ -11,7 +11,6 @@ from ..types import UNSET, Unset
 from ..models.step_run_delivery_enum import StepRunDeliveryEnum
 from ..models.step_run_status_enum import StepRunStatusEnum
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime
@@ -260,7 +259,7 @@ class StepRun:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                started_at_type_0 = isoparse(data)
+                started_at_type_0 = datetime.datetime.fromisoformat(data)
 
 
 
@@ -280,7 +279,7 @@ class StepRun:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                finished_at_type_0 = isoparse(data)
+                finished_at_type_0 = datetime.datetime.fromisoformat(data)
 
 
 

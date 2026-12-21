@@ -39,7 +39,7 @@ class TableListResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.table import Table
+        from ..models.table import Table # noqa: PLC0415
         results = []
         for results_item_data in self.results:
             results_item = results_item_data.to_dict()
@@ -63,7 +63,7 @@ class TableListResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.table import Table
+        from ..models.table import Table # noqa: PLC0415
         d = dict(src_dict)
         results = []
         _results = d.pop("results")
