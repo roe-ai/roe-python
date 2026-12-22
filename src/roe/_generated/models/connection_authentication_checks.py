@@ -38,7 +38,7 @@ class ConnectionAuthenticationChecks:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.connection_authentication_check import ConnectionAuthenticationCheck
+        from ..models.connection_authentication_check import ConnectionAuthenticationCheck # noqa: PLC0415
         api = self.api.to_dict()
 
         dashboard = self.dashboard.to_dict()
@@ -57,7 +57,7 @@ class ConnectionAuthenticationChecks:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.connection_authentication_check import ConnectionAuthenticationCheck
+        from ..models.connection_authentication_check import ConnectionAuthenticationCheck # noqa: PLC0415
         d = dict(src_dict)
         api = ConnectionAuthenticationCheck.from_dict(d.pop("api"))
 

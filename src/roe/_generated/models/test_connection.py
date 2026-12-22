@@ -9,7 +9,6 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
@@ -46,7 +45,7 @@ class TestConnection:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.connection_authentication_checks import ConnectionAuthenticationChecks
+        from ..models.connection_authentication_checks import ConnectionAuthenticationChecks # noqa: PLC0415
         success = self.success
 
         message = self.message
@@ -74,13 +73,13 @@ class TestConnection:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.connection_authentication_checks import ConnectionAuthenticationChecks
+        from ..models.connection_authentication_checks import ConnectionAuthenticationChecks # noqa: PLC0415
         d = dict(src_dict)
         success = d.pop("success")
 
         message = d.pop("message")
 
-        tested_at = isoparse(d.pop("tested_at"))
+        tested_at = datetime.datetime.fromisoformat(d.pop("tested_at"))
 
 
 

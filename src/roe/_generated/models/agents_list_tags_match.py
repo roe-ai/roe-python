@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class AgentsListTagsMatch(str, Enum):
+class AgentsListTagsMatch(StrEnum):
     ALL = "all"
     ANY = "any"
 

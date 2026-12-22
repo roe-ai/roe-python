@@ -12,7 +12,6 @@ from ..models.health_enum import HealthEnum
 from ..models.lifecycle_enum import LifecycleEnum
 from ..models.status_enum import StatusEnum
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime
@@ -102,8 +101,8 @@ class Connection:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.connection_auth_config import ConnectionAuthConfig
-        from ..models.connection_dynamic_inputs import ConnectionDynamicInputs
+        from ..models.connection_auth_config import ConnectionAuthConfig # noqa: PLC0415
+        from ..models.connection_dynamic_inputs import ConnectionDynamicInputs # noqa: PLC0415
         id = str(self.id)
 
         user: int | None
@@ -213,8 +212,8 @@ class Connection:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.connection_auth_config import ConnectionAuthConfig
-        from ..models.connection_dynamic_inputs import ConnectionDynamicInputs
+        from ..models.connection_auth_config import ConnectionAuthConfig # noqa: PLC0415
+        from ..models.connection_dynamic_inputs import ConnectionDynamicInputs # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -266,7 +265,7 @@ class Connection:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                browser_session_expires_at_type_0 = isoparse(data)
+                browser_session_expires_at_type_0 = datetime.datetime.fromisoformat(data)
 
 
 
@@ -289,7 +288,7 @@ class Connection:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_verified_at_type_0 = isoparse(data)
+                last_verified_at_type_0 = datetime.datetime.fromisoformat(data)
 
 
 
@@ -307,7 +306,7 @@ class Connection:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                credentials_expire_at_type_0 = isoparse(data)
+                credentials_expire_at_type_0 = datetime.datetime.fromisoformat(data)
 
 
 
@@ -325,12 +324,12 @@ class Connection:
 
         vendor_logo_url = d.pop("vendor_logo_url")
 
-        created_at = isoparse(d.pop("created_at"))
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
 
 
 
-        updated_at = isoparse(d.pop("updated_at"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
 
 
 

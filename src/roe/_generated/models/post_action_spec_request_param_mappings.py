@@ -20,8 +20,7 @@ T = TypeVar("T", bound="PostActionSpecRequestParamMappings")
 
 @_attrs_define
 class PostActionSpecRequestParamMappings:
-    """ 
-     """
+    
 
     additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 

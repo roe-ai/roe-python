@@ -44,8 +44,8 @@ class TablePreviewResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.table_column import TableColumn
-        from ..models.table_preview_response_rows_item import TablePreviewResponseRowsItem
+        from ..models.table_column import TableColumn # noqa: PLC0415
+        from ..models.table_preview_response_rows_item import TablePreviewResponseRowsItem # noqa: PLC0415
         table_name = self.table_name
 
         columns = []
@@ -80,8 +80,8 @@ class TablePreviewResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.table_column import TableColumn
-        from ..models.table_preview_response_rows_item import TablePreviewResponseRowsItem
+        from ..models.table_column import TableColumn # noqa: PLC0415
+        from ..models.table_preview_response_rows_item import TablePreviewResponseRowsItem # noqa: PLC0415
         d = dict(src_dict)
         table_name = d.pop("table_name")
 

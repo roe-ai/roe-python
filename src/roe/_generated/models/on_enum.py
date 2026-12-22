@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class OnEnum(str, Enum):
+class OnEnum(StrEnum):
     APPROVAL = "approval"
     CUSTOMER_REPLY = "customer_reply"
     REVIEW = "review"

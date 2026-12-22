@@ -70,9 +70,9 @@ class PatchedUpdateConnectionRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.patched_update_connection_request_auth_config import PatchedUpdateConnectionRequestAuthConfig
-        from ..models.patched_update_connection_request_config import PatchedUpdateConnectionRequestConfig
-        from ..models.patched_update_connection_request_dynamic_inputs import PatchedUpdateConnectionRequestDynamicInputs
+        from ..models.patched_update_connection_request_auth_config import PatchedUpdateConnectionRequestAuthConfig # noqa: PLC0415
+        from ..models.patched_update_connection_request_config import PatchedUpdateConnectionRequestConfig # noqa: PLC0415
+        from ..models.patched_update_connection_request_dynamic_inputs import PatchedUpdateConnectionRequestDynamicInputs # noqa: PLC0415
         name = self.name
 
         description = self.description
@@ -126,9 +126,9 @@ class PatchedUpdateConnectionRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.patched_update_connection_request_auth_config import PatchedUpdateConnectionRequestAuthConfig
-        from ..models.patched_update_connection_request_config import PatchedUpdateConnectionRequestConfig
-        from ..models.patched_update_connection_request_dynamic_inputs import PatchedUpdateConnectionRequestDynamicInputs
+        from ..models.patched_update_connection_request_auth_config import PatchedUpdateConnectionRequestAuthConfig # noqa: PLC0415
+        from ..models.patched_update_connection_request_config import PatchedUpdateConnectionRequestConfig # noqa: PLC0415
+        from ..models.patched_update_connection_request_dynamic_inputs import PatchedUpdateConnectionRequestDynamicInputs # noqa: PLC0415
         d = dict(src_dict)
         name = d.pop("name", UNSET)
 

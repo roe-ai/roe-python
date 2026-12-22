@@ -9,7 +9,6 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime
@@ -82,10 +81,10 @@ class AgentVersion:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.agent_input_definition import AgentInputDefinition
-        from ..models.base_agent import BaseAgent
-        from ..models.post_action_spec import PostActionSpec
-        from ..models.user_info import UserInfo
+        from ..models.agent_input_definition import AgentInputDefinition # noqa: PLC0415
+        from ..models.base_agent import BaseAgent # noqa: PLC0415
+        from ..models.post_action_spec import PostActionSpec # noqa: PLC0415
+        from ..models.user_info import UserInfo # noqa: PLC0415
         id = str(self.id)
 
         name = self.name
@@ -168,10 +167,10 @@ class AgentVersion:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_input_definition import AgentInputDefinition
-        from ..models.base_agent import BaseAgent
-        from ..models.post_action_spec import PostActionSpec
-        from ..models.user_info import UserInfo
+        from ..models.agent_input_definition import AgentInputDefinition # noqa: PLC0415
+        from ..models.base_agent import BaseAgent # noqa: PLC0415
+        from ..models.post_action_spec import PostActionSpec # noqa: PLC0415
+        from ..models.user_info import UserInfo # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -182,7 +181,7 @@ class AgentVersion:
 
         version_name = d.pop("version_name")
 
-        created_at = isoparse(d.pop("created_at"))
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
 
 

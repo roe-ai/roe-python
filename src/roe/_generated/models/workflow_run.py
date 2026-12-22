@@ -9,7 +9,6 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.workflow_run_status_enum import WorkflowRunStatusEnum
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime
@@ -56,7 +55,7 @@ class WorkflowRun:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.workflow_run_waiting import WorkflowRunWaiting
+        from ..models.workflow_run_waiting import WorkflowRunWaiting # noqa: PLC0415
         id = str(self.id)
 
         workflow_id = str(self.workflow_id)
@@ -99,7 +98,7 @@ class WorkflowRun:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workflow_run_waiting import WorkflowRunWaiting
+        from ..models.workflow_run_waiting import WorkflowRunWaiting # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -160,7 +159,7 @@ class WorkflowRun:
         waiting = _parse_waiting(d.pop("waiting"))
 
 
-        created_at = isoparse(d.pop("created_at"))
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
 
 

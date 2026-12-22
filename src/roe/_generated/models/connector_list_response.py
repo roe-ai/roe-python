@@ -36,7 +36,7 @@ class ConnectorListResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.connector_metadata import ConnectorMetadata
+        from ..models.connector_metadata import ConnectorMetadata # noqa: PLC0415
         connectors = []
         for connectors_item_data in self.connectors:
             connectors_item = connectors_item_data.to_dict()
@@ -57,7 +57,7 @@ class ConnectorListResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.connector_metadata import ConnectorMetadata
+        from ..models.connector_metadata import ConnectorMetadata # noqa: PLC0415
         d = dict(src_dict)
         connectors = []
         _connectors = d.pop("connectors")

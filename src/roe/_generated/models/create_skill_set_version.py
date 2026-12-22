@@ -49,8 +49,8 @@ class CreateSkillSetVersion:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.create_skill_set_version_file_changes_item import CreateSkillSetVersionFileChangesItem
-        from ..models.skill_file import SkillFile
+        from ..models.create_skill_set_version_file_changes_item import CreateSkillSetVersionFileChangesItem # noqa: PLC0415
+        from ..models.skill_file import SkillFile # noqa: PLC0415
         id = str(self.id)
 
         files = []
@@ -93,8 +93,8 @@ class CreateSkillSetVersion:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.create_skill_set_version_file_changes_item import CreateSkillSetVersionFileChangesItem
-        from ..models.skill_file import SkillFile
+        from ..models.create_skill_set_version_file_changes_item import CreateSkillSetVersionFileChangesItem # noqa: PLC0415
+        from ..models.skill_file import SkillFile # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 

@@ -71,8 +71,8 @@ class ConnectorMetadata:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.connector_browser_session import ConnectorBrowserSession
-        from ..models.connector_metadata_dynamic_input_fields import ConnectorMetadataDynamicInputFields
+        from ..models.connector_browser_session import ConnectorBrowserSession # noqa: PLC0415
+        from ..models.connector_metadata_dynamic_input_fields import ConnectorMetadataDynamicInputFields # noqa: PLC0415
         id = self.id
 
         display_name = self.display_name
@@ -147,8 +147,8 @@ class ConnectorMetadata:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.connector_browser_session import ConnectorBrowserSession
-        from ..models.connector_metadata_dynamic_input_fields import ConnectorMetadataDynamicInputFields
+        from ..models.connector_browser_session import ConnectorBrowserSession # noqa: PLC0415
+        from ..models.connector_metadata_dynamic_input_fields import ConnectorMetadataDynamicInputFields # noqa: PLC0415
         d = dict(src_dict)
         id = d.pop("id")
 

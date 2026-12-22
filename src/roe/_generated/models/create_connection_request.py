@@ -84,9 +84,9 @@ class CreateConnectionRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.create_connection_request_auth_config import CreateConnectionRequestAuthConfig
-        from ..models.create_connection_request_config import CreateConnectionRequestConfig
-        from ..models.create_connection_request_dynamic_inputs import CreateConnectionRequestDynamicInputs
+        from ..models.create_connection_request_auth_config import CreateConnectionRequestAuthConfig # noqa: PLC0415
+        from ..models.create_connection_request_config import CreateConnectionRequestConfig # noqa: PLC0415
+        from ..models.create_connection_request_dynamic_inputs import CreateConnectionRequestDynamicInputs # noqa: PLC0415
         connector_type = self.connector_type.value
 
         name = self.name
@@ -138,9 +138,9 @@ class CreateConnectionRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.create_connection_request_auth_config import CreateConnectionRequestAuthConfig
-        from ..models.create_connection_request_config import CreateConnectionRequestConfig
-        from ..models.create_connection_request_dynamic_inputs import CreateConnectionRequestDynamicInputs
+        from ..models.create_connection_request_auth_config import CreateConnectionRequestAuthConfig # noqa: PLC0415
+        from ..models.create_connection_request_config import CreateConnectionRequestConfig # noqa: PLC0415
+        from ..models.create_connection_request_dynamic_inputs import CreateConnectionRequestDynamicInputs # noqa: PLC0415
         d = dict(src_dict)
         connector_type = ConnectorTypeEnum(d.pop("connector_type"))
 

@@ -38,7 +38,7 @@ class ConnectorBrowserSession:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.connector_browser_session_required_config import ConnectorBrowserSessionRequiredConfig
+        from ..models.connector_browser_session_required_config import ConnectorBrowserSessionRequiredConfig # noqa: PLC0415
         field = self.field
 
         required_config = self.required_config.to_dict()
@@ -57,7 +57,7 @@ class ConnectorBrowserSession:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.connector_browser_session_required_config import ConnectorBrowserSessionRequiredConfig
+        from ..models.connector_browser_session_required_config import ConnectorBrowserSessionRequiredConfig # noqa: PLC0415
         d = dict(src_dict)
         field = d.pop("field")
 

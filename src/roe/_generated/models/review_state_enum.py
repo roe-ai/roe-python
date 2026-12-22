@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class ReviewStateEnum(str, Enum):
+class ReviewStateEnum(StrEnum):
     AGREED = "agreed"
     DISAGREED = "disagreed"
     UNREVIEWED = "unreviewed"

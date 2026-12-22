@@ -40,7 +40,7 @@ class EditFieldsStep:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.edit_fields_step_fields import EditFieldsStepFields
+        from ..models.edit_fields_step_fields import EditFieldsStepFields # noqa: PLC0415
         id = self.id
 
         kind = self.kind
@@ -62,7 +62,7 @@ class EditFieldsStep:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.edit_fields_step_fields import EditFieldsStepFields
+        from ..models.edit_fields_step_fields import EditFieldsStepFields # noqa: PLC0415
         d = dict(src_dict)
         id = d.pop("id")
 

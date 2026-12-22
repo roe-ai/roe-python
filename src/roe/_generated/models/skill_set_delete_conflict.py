@@ -39,7 +39,7 @@ class SkillSetDeleteConflict:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.skill_set_dependent_agent_info import SkillSetDependentAgentInfo
+        from ..models.skill_set_dependent_agent_info import SkillSetDependentAgentInfo # noqa: PLC0415
         error = self.error
 
         dependent_agents = []
@@ -63,7 +63,7 @@ class SkillSetDeleteConflict:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.skill_set_dependent_agent_info import SkillSetDependentAgentInfo
+        from ..models.skill_set_dependent_agent_info import SkillSetDependentAgentInfo # noqa: PLC0415
         d = dict(src_dict)
         error = d.pop("error")
 

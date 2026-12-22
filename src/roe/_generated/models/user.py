@@ -9,7 +9,6 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
@@ -124,7 +123,7 @@ class User:
 
         display_name = d.pop("display_name")
 
-        date_joined = isoparse(d.pop("date_joined"))
+        date_joined = datetime.datetime.fromisoformat(d.pop("date_joined"))
 
 
 

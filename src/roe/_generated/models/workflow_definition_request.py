@@ -52,15 +52,15 @@ class WorkflowDefinitionRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.agent_step import AgentStep
-        from ..models.approval_block import ApprovalBlock
-        from ..models.connection_step import ConnectionStep
-        from ..models.edit_fields_step import EditFieldsStep
-        from ..models.for_each_block import ForEachBlock
-        from ..models.if_block import IfBlock
-        from ..models.input_field import InputField
-        from ..models.merge_step import MergeStep
-        from ..models.parallel_block import ParallelBlock
+        from ..models.agent_step import AgentStep # noqa: PLC0415
+        from ..models.approval_block import ApprovalBlock # noqa: PLC0415
+        from ..models.connection_step import ConnectionStep # noqa: PLC0415
+        from ..models.edit_fields_step import EditFieldsStep # noqa: PLC0415
+        from ..models.for_each_block import ForEachBlock # noqa: PLC0415
+        from ..models.if_block import IfBlock # noqa: PLC0415
+        from ..models.input_field import InputField # noqa: PLC0415
+        from ..models.merge_step import MergeStep # noqa: PLC0415
+        from ..models.parallel_block import ParallelBlock # noqa: PLC0415
         steps = []
         for steps_item_data in self.steps:
             steps_item: dict[str, Any]
@@ -121,15 +121,15 @@ class WorkflowDefinitionRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_step import AgentStep
-        from ..models.approval_block import ApprovalBlock
-        from ..models.connection_step import ConnectionStep
-        from ..models.edit_fields_step import EditFieldsStep
-        from ..models.for_each_block import ForEachBlock
-        from ..models.if_block import IfBlock
-        from ..models.input_field import InputField
-        from ..models.merge_step import MergeStep
-        from ..models.parallel_block import ParallelBlock
+        from ..models.agent_step import AgentStep # noqa: PLC0415
+        from ..models.approval_block import ApprovalBlock # noqa: PLC0415
+        from ..models.connection_step import ConnectionStep # noqa: PLC0415
+        from ..models.edit_fields_step import EditFieldsStep # noqa: PLC0415
+        from ..models.for_each_block import ForEachBlock # noqa: PLC0415
+        from ..models.if_block import IfBlock # noqa: PLC0415
+        from ..models.input_field import InputField # noqa: PLC0415
+        from ..models.merge_step import MergeStep # noqa: PLC0415
+        from ..models.parallel_block import ParallelBlock # noqa: PLC0415
         d = dict(src_dict)
         steps = []
         _steps = d.pop("steps")

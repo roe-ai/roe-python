@@ -59,7 +59,7 @@ class AgentJobResultItem:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.agent_datum import AgentDatum
+        from ..models.agent_datum import AgentDatum # noqa: PLC0415
         id = self.id
 
         status: int | None
@@ -153,7 +153,7 @@ class AgentJobResultItem:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_datum import AgentDatum
+        from ..models.agent_datum import AgentDatum # noqa: PLC0415
         d = dict(src_dict)
         id = d.pop("id")
 

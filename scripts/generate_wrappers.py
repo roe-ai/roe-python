@@ -217,7 +217,13 @@ def _table_upload_method(operation: dict[str, Any]) -> str:
                 with_headers=with_headers,
                 organization_id=resolved_org,
             )
-            response = {endpoint_name}.sync_detailed(client=self._raw, body=body)
+            request = {endpoint_name}._get_kwargs(body=body)
+            # The generated header fixes the boundary; let httpx pick one.
+            request["headers"].pop("Content-Type", None)
+            response = {endpoint_name}._build_response(
+                client=self._raw,
+                response=self._raw.get_httpx_client().request(**request),
+            )
             translate_response(response)
             if not isinstance(response.parsed, {return_type}):
                 raise RoeAPIException("{empty_message}")

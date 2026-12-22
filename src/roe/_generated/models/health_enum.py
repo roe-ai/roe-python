@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class HealthEnum(str, Enum):
+class HealthEnum(StrEnum):
     CONNECTED = "connected"
     CONNECTING = "connecting"
     EXPIRED = "expired"

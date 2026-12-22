@@ -48,7 +48,7 @@ class AgentJobResultResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.agent_datum import AgentDatum
+        from ..models.agent_datum import AgentDatum # noqa: PLC0415
         agent_id = str(self.agent_id)
 
         agent_version_id = str(self.agent_version_id)
@@ -96,7 +96,7 @@ class AgentJobResultResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_datum import AgentDatum
+        from ..models.agent_datum import AgentDatum # noqa: PLC0415
         d = dict(src_dict)
         agent_id = UUID(d.pop("agent_id"))
 

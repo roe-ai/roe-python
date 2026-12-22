@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class GateKind(str, Enum):
+class GateKind(StrEnum):
     CUSTOMER_REPLY = "customer_reply"
     FEEDBACK = "feedback"
     MANUAL = "manual"

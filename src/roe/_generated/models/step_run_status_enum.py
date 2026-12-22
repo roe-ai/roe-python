@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class StepRunStatusEnum(str, Enum):
+class StepRunStatusEnum(StrEnum):
     CANCELLED = "cancelled"
     FAILED = "failed"
     SKIPPED = "skipped"

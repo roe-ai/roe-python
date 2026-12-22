@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class ConnectionAuthenticationCheckStatusEnum(str, Enum):
+class ConnectionAuthenticationCheckStatusEnum(StrEnum):
     FAILED = "failed"
     NOT_CONFIGURED = "not_configured"
     PASSED = "passed"

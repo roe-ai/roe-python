@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class ColorEnum(str, Enum):
+class ColorEnum(StrEnum):
     BLUE = "blue"
     GRAY = "gray"
     GREEN = "green"

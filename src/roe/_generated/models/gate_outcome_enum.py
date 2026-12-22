@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class GateOutcomeEnum(str, Enum):
+class GateOutcomeEnum(StrEnum):
     CANCELLED = "cancelled"
     EXPIRED = "expired"
     NO_RESPONSE = "no_response"

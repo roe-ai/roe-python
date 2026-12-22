@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class KindEnum(str, Enum):
+class KindEnum(StrEnum):
     CONVERSATION = "conversation"
     WORKFLOW_RUN = "workflow_run"
 

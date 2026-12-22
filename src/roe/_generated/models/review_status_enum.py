@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class ReviewStatusEnum(str, Enum):
+class ReviewStatusEnum(StrEnum):
     APPROVED = "approved"
     PENDING = "pending"
     REJECTED = "rejected"

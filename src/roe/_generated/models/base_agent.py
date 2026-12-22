@@ -10,7 +10,6 @@ from ..types import UNSET, Unset
 
 from ..models.skill_generation_state_enum import SkillGenerationStateEnum
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime
@@ -76,8 +75,8 @@ class BaseAgent:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.agent_tag import AgentTag
-        from ..models.user_info import UserInfo
+        from ..models.agent_tag import AgentTag # noqa: PLC0415
+        from ..models.user_info import UserInfo # noqa: PLC0415
         id = str(self.id)
 
         created_at = self.created_at.isoformat()
@@ -159,20 +158,20 @@ class BaseAgent:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_tag import AgentTag
-        from ..models.user_info import UserInfo
+        from ..models.agent_tag import AgentTag # noqa: PLC0415
+        from ..models.user_info import UserInfo # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
 
 
 
-        created_at = isoparse(d.pop("created_at"))
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
 
 
 
-        updated_at = isoparse(d.pop("updated_at"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
 
 
 
@@ -211,7 +210,7 @@ class BaseAgent:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                most_recent_job_type_0 = isoparse(data)
+                most_recent_job_type_0 = datetime.datetime.fromisoformat(data)
 
 
 

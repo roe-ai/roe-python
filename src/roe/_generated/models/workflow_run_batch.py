@@ -36,7 +36,7 @@ class WorkflowRunBatch:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.workflow_run import WorkflowRun
+        from ..models.workflow_run import WorkflowRun # noqa: PLC0415
         runs = []
         for runs_item_data in self.runs:
             runs_item = runs_item_data.to_dict()
@@ -57,7 +57,7 @@ class WorkflowRunBatch:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.workflow_run import WorkflowRun
+        from ..models.workflow_run import WorkflowRun # noqa: PLC0415
         d = dict(src_dict)
         runs = []
         _runs = d.pop("runs")

@@ -51,7 +51,7 @@ class ConnectionStep:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.connection_step_input_mapping import ConnectionStepInputMapping
+        from ..models.connection_step_input_mapping import ConnectionStepInputMapping # noqa: PLC0415
         id = self.id
 
         kind = self.kind
@@ -94,7 +94,7 @@ class ConnectionStep:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.connection_step_input_mapping import ConnectionStepInputMapping
+        from ..models.connection_step_input_mapping import ConnectionStepInputMapping # noqa: PLC0415
         d = dict(src_dict)
         id = d.pop("id")
 

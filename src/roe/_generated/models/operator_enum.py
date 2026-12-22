@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class OperatorEnum(str, Enum):
+class OperatorEnum(StrEnum):
     CONTAINS = "contains"
     EQUALS = "equals"
     GREATER_THAN = "greater_than"

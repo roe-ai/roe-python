@@ -6,7 +6,7 @@ authors = [
 ]
 description = "Python SDK for the Roe API"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "Apache-2.0"
 dependencies = [
     "attrs>=23.2.0",
@@ -32,7 +32,7 @@ dev = [
     "ruff>=0.12.10",
 ]
 codegen = [
-    "openapi-python-client>=0.28,<0.29",
+    "openapi-python-client>=0.29.1,<0.30",
     "ruamel-yaml>=0.18.15",
     "ruff>=0.12.10",
 ]

@@ -26,6 +26,7 @@ def _base_agent_json() -> dict[str, object]:
         "name": "Agent",
         "disable_cache": False,
         "cache_failed_jobs": False,
+        "learn_from_past_jobs": False,
         "organization_id": ORG_ID,
         "engine_class_id": "engine",
         "current_version_id": VERSION_ID,

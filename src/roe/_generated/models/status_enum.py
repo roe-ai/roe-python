@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class StatusEnum(str, Enum):
+class StatusEnum(StrEnum):
     ACTIVE = "active"
     ERROR = "error"
 

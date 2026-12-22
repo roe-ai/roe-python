@@ -8,7 +8,6 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from dateutil.parser import isoparse
 from typing import cast
 from uuid import UUID
 import datetime
@@ -59,8 +58,8 @@ class PolicyVersion:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.policy import Policy
-        from ..models.policy_version_created_by import PolicyVersionCreatedBy
+        from ..models.policy import Policy # noqa: PLC0415
+        from ..models.policy_version_created_by import PolicyVersionCreatedBy # noqa: PLC0415
         id = str(self.id)
 
         version_name = self.version_name
@@ -101,8 +100,8 @@ class PolicyVersion:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.policy import Policy
-        from ..models.policy_version_created_by import PolicyVersionCreatedBy
+        from ..models.policy import Policy # noqa: PLC0415
+        from ..models.policy_version_created_by import PolicyVersionCreatedBy # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -113,12 +112,12 @@ class PolicyVersion:
 
         content = d.pop("content")
 
-        created_at = isoparse(d.pop("created_at"))
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
 
 
 
-        updated_at = isoparse(d.pop("updated_at"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
 
 
 

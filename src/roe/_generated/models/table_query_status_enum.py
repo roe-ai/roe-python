@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class TableQueryStatusEnum(str, Enum):
+class TableQueryStatusEnum(StrEnum):
     FAILURE = "FAILURE"
     PENDING = "PENDING"
     RETRY = "RETRY"

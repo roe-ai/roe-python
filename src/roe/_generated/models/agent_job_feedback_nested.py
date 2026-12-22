@@ -10,7 +10,6 @@ from ..types import UNSET, Unset
 
 from ..models.review_status_enum import ReviewStatusEnum
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
@@ -132,7 +131,7 @@ class AgentJobFeedbackNested:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                reviewed_at_type_0 = isoparse(data)
+                reviewed_at_type_0 = datetime.datetime.fromisoformat(data)
 
 
 

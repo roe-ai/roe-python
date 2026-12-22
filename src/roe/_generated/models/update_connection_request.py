@@ -70,9 +70,9 @@ class UpdateConnectionRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.update_connection_request_auth_config import UpdateConnectionRequestAuthConfig
-        from ..models.update_connection_request_config import UpdateConnectionRequestConfig
-        from ..models.update_connection_request_dynamic_inputs import UpdateConnectionRequestDynamicInputs
+        from ..models.update_connection_request_auth_config import UpdateConnectionRequestAuthConfig # noqa: PLC0415
+        from ..models.update_connection_request_config import UpdateConnectionRequestConfig # noqa: PLC0415
+        from ..models.update_connection_request_dynamic_inputs import UpdateConnectionRequestDynamicInputs # noqa: PLC0415
         name = self.name
 
         description = self.description
@@ -126,9 +126,9 @@ class UpdateConnectionRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.update_connection_request_auth_config import UpdateConnectionRequestAuthConfig
-        from ..models.update_connection_request_config import UpdateConnectionRequestConfig
-        from ..models.update_connection_request_dynamic_inputs import UpdateConnectionRequestDynamicInputs
+        from ..models.update_connection_request_auth_config import UpdateConnectionRequestAuthConfig # noqa: PLC0415
+        from ..models.update_connection_request_config import UpdateConnectionRequestConfig # noqa: PLC0415
+        from ..models.update_connection_request_dynamic_inputs import UpdateConnectionRequestDynamicInputs # noqa: PLC0415
         d = dict(src_dict)
         name = d.pop("name", UNSET)
 

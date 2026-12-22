@@ -36,7 +36,7 @@ class PublicSkillSetGeneration:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.skill_set_generation_run import SkillSetGenerationRun
+        from ..models.skill_set_generation_run import SkillSetGenerationRun # noqa: PLC0415
         generation: dict[str, Any] | None
         if isinstance(self.generation, SkillSetGenerationRun):
             generation = self.generation.to_dict()
@@ -56,7 +56,7 @@ class PublicSkillSetGeneration:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.skill_set_generation_run import SkillSetGenerationRun
+        from ..models.skill_set_generation_run import SkillSetGenerationRun # noqa: PLC0415
         d = dict(src_dict)
         def _parse_generation(data: object) -> None | SkillSetGenerationRun:
             if data is None:

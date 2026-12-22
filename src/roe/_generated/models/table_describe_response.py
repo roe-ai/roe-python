@@ -8,7 +8,6 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
-from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
@@ -45,7 +44,7 @@ class TableDescribeResponse:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.table_column import TableColumn
+        from ..models.table_column import TableColumn # noqa: PLC0415
         table_name = self.table_name
 
         columns = []
@@ -80,7 +79,7 @@ class TableDescribeResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.table_column import TableColumn
+        from ..models.table_column import TableColumn # noqa: PLC0415
         d = dict(src_dict)
         table_name = d.pop("table_name")
 
@@ -108,7 +107,7 @@ class TableDescribeResponse:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                updated_at_type_0 = isoparse(data)
+                updated_at_type_0 = datetime.datetime.fromisoformat(data)
 
 
 

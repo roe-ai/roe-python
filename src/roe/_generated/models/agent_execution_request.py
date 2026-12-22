@@ -43,7 +43,7 @@ class AgentExecutionRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.agent_execution_request_metadata_type_0 import AgentExecutionRequestMetadataType0
+        from ..models.agent_execution_request_metadata_type_0 import AgentExecutionRequestMetadataType0 # noqa: PLC0415
         metadata: dict[str, Any] | None | Unset
         if isinstance(self.metadata, Unset):
             metadata = UNSET
@@ -66,7 +66,7 @@ class AgentExecutionRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_execution_request_metadata_type_0 import AgentExecutionRequestMetadataType0
+        from ..models.agent_execution_request_metadata_type_0 import AgentExecutionRequestMetadataType0 # noqa: PLC0415
         d = dict(src_dict)
         def _parse_metadata(data: object) -> AgentExecutionRequestMetadataType0 | None | Unset:
             if data is None:

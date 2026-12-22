@@ -46,7 +46,7 @@ class AgentRunAsyncManyRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.agent_execution_request import AgentExecutionRequest
+        from ..models.agent_execution_request import AgentExecutionRequest # noqa: PLC0415
         inputs = []
         for inputs_item_data in self.inputs:
             inputs_item = inputs_item_data.to_dict()
@@ -79,7 +79,7 @@ class AgentRunAsyncManyRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.agent_execution_request import AgentExecutionRequest
+        from ..models.agent_execution_request import AgentExecutionRequest # noqa: PLC0415
         d = dict(src_dict)
         inputs = []
         _inputs = d.pop("inputs")

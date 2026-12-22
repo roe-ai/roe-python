@@ -20,8 +20,7 @@ T = TypeVar("T", bound="TablePreviewResponseRowsItem")
 
 @_attrs_define
 class TablePreviewResponseRowsItem:
-    """ 
-     """
+    
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

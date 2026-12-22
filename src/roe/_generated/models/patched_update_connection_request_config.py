@@ -20,8 +20,7 @@ T = TypeVar("T", bound="PatchedUpdateConnectionRequestConfig")
 
 @_attrs_define
 class PatchedUpdateConnectionRequestConfig:
-    """ 
-     """
+    
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

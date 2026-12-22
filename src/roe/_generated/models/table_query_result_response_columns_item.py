@@ -20,8 +20,7 @@ T = TypeVar("T", bound="TableQueryResultResponseColumnsItem")
 
 @_attrs_define
 class TableQueryResultResponseColumnsItem:
-    """ 
-     """
+    
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

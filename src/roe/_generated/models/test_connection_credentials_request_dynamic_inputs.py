@@ -20,8 +20,7 @@ T = TypeVar("T", bound="TestConnectionCredentialsRequestDynamicInputs")
 
 @_attrs_define
 class TestConnectionCredentialsRequestDynamicInputs:
-    """ 
-     """
+    
 
     additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 

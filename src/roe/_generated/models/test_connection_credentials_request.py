@@ -73,9 +73,9 @@ class TestConnectionCredentialsRequest:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.test_connection_credentials_request_auth_config import TestConnectionCredentialsRequestAuthConfig
-        from ..models.test_connection_credentials_request_config import TestConnectionCredentialsRequestConfig
-        from ..models.test_connection_credentials_request_dynamic_inputs import TestConnectionCredentialsRequestDynamicInputs
+        from ..models.test_connection_credentials_request_auth_config import TestConnectionCredentialsRequestAuthConfig # noqa: PLC0415
+        from ..models.test_connection_credentials_request_config import TestConnectionCredentialsRequestConfig # noqa: PLC0415
+        from ..models.test_connection_credentials_request_dynamic_inputs import TestConnectionCredentialsRequestDynamicInputs # noqa: PLC0415
         connector_type = self.connector_type.value
 
         config = self.config.to_dict()
@@ -106,9 +106,9 @@ class TestConnectionCredentialsRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.test_connection_credentials_request_auth_config import TestConnectionCredentialsRequestAuthConfig
-        from ..models.test_connection_credentials_request_config import TestConnectionCredentialsRequestConfig
-        from ..models.test_connection_credentials_request_dynamic_inputs import TestConnectionCredentialsRequestDynamicInputs
+        from ..models.test_connection_credentials_request_auth_config import TestConnectionCredentialsRequestAuthConfig # noqa: PLC0415
+        from ..models.test_connection_credentials_request_config import TestConnectionCredentialsRequestConfig # noqa: PLC0415
+        from ..models.test_connection_credentials_request_dynamic_inputs import TestConnectionCredentialsRequestDynamicInputs # noqa: PLC0415
         d = dict(src_dict)
         connector_type = ConnectorTypeEnum(d.pop("connector_type"))
 

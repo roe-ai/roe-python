@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class AuthMethodsEnum(str, Enum):
+class AuthMethodsEnum(StrEnum):
     BROWSER_SIGN_IN = "browser_sign_in"
     MANUAL = "manual"
     PROVIDER_CONSENT = "provider_consent"

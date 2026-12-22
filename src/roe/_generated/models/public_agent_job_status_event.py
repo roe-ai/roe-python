@@ -9,7 +9,6 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..types import UNSET, Unset
-from dateutil.parser import isoparse
 from typing import cast
 import datetime
 
@@ -53,7 +52,7 @@ class PublicAgentJobStatusEvent:
 
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.public_agent_job_status_event_error_details import PublicAgentJobStatusEventErrorDetails
+        from ..models.public_agent_job_status_event_error_details import PublicAgentJobStatusEventErrorDetails # noqa: PLC0415
         timestamp = self.timestamp.isoformat()
 
         status_code = self.status_code
@@ -86,9 +85,9 @@ class PublicAgentJobStatusEvent:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.public_agent_job_status_event_error_details import PublicAgentJobStatusEventErrorDetails
+        from ..models.public_agent_job_status_event_error_details import PublicAgentJobStatusEventErrorDetails # noqa: PLC0415
         d = dict(src_dict)
-        timestamp = isoparse(d.pop("timestamp"))
+        timestamp = datetime.datetime.fromisoformat(d.pop("timestamp"))
 
 
 

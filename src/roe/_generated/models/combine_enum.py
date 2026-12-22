@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class CombineEnum(str, Enum):
+class CombineEnum(StrEnum):
     ALL = "all"
     ANY = "any"
 

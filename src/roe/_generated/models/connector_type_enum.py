@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
-class ConnectorTypeEnum(str, Enum):
+class ConnectorTypeEnum(StrEnum):
     ALLOY = "alloy"
     CHECKOUT_COM = "checkout_com"
     CUSTOM_API = "custom_api"
