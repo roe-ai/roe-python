@@ -43,11 +43,20 @@ class ConnectionList:
             dynamic_inputs (ConnectionListDynamicInputs):
             dynamic_input_test_disabled_reason (None | str):
             health (HealthEnum): * `connecting` - Connecting
+                * `sign_in_required` - Sign-in required
                 * `expired` - Expired
                 * `needs_attention` - Needs attention
                 * `failed` - Failed
                 * `connected` - Connected
                 * `unknown` - Unknown
+            apis_going_away (int): How many of its APIs that are on the vendor says are going away. Turning one off ends its
+                notice.
+            apis_broken (int): How many of its APIs that are on fail when agents use them, with no stand-in answering for
+                them.
+            apis_on_stand_in (int): How many of its hand-coded reads that are on are broken, with a stand-in from the
+                vendor's spec answering for them.
+            apis_used (bool): Whether agents have used any of its APIs that are on, so their health says more than a check
+                of the connection that never ran.
             last_verified_at (datetime.datetime | None):
             credentials_expire_at (datetime.datetime | None):
             account_label (str):
@@ -75,6 +84,10 @@ class ConnectionList:
     dynamic_inputs: ConnectionListDynamicInputs
     dynamic_input_test_disabled_reason: None | str
     health: HealthEnum
+    apis_going_away: int
+    apis_broken: int
+    apis_on_stand_in: int
+    apis_used: bool
     last_verified_at: datetime.datetime | None
     credentials_expire_at: datetime.datetime | None
     account_label: str
@@ -116,6 +129,14 @@ class ConnectionList:
         dynamic_input_test_disabled_reason = self.dynamic_input_test_disabled_reason
 
         health = self.health.value
+
+        apis_going_away = self.apis_going_away
+
+        apis_broken = self.apis_broken
+
+        apis_on_stand_in = self.apis_on_stand_in
+
+        apis_used = self.apis_used
 
         last_verified_at: None | str
         if isinstance(self.last_verified_at, datetime.datetime):
@@ -169,6 +190,10 @@ class ConnectionList:
             "dynamic_inputs": dynamic_inputs,
             "dynamic_input_test_disabled_reason": dynamic_input_test_disabled_reason,
             "health": health,
+            "apis_going_away": apis_going_away,
+            "apis_broken": apis_broken,
+            "apis_on_stand_in": apis_on_stand_in,
+            "apis_used": apis_used,
             "last_verified_at": last_verified_at,
             "credentials_expire_at": credentials_expire_at,
             "account_label": account_label,
@@ -238,6 +263,14 @@ class ConnectionList:
 
 
 
+
+        apis_going_away = d.pop("apis_going_away")
+
+        apis_broken = d.pop("apis_broken")
+
+        apis_on_stand_in = d.pop("apis_on_stand_in")
+
+        apis_used = d.pop("apis_used")
 
         def _parse_last_verified_at(data: object) -> datetime.datetime | None:
             if data is None:
@@ -328,6 +361,10 @@ class ConnectionList:
             dynamic_inputs=dynamic_inputs,
             dynamic_input_test_disabled_reason=dynamic_input_test_disabled_reason,
             health=health,
+            apis_going_away=apis_going_away,
+            apis_broken=apis_broken,
+            apis_on_stand_in=apis_on_stand_in,
+            apis_used=apis_used,
             last_verified_at=last_verified_at,
             credentials_expire_at=credentials_expire_at,
             account_label=account_label,

@@ -29,12 +29,16 @@ class BaseAgentUpdateRequest:
             cache_failed_jobs (bool | Unset): Whether to cache failed jobs for this agent.
             learn_from_past_jobs (bool | Unset): Whether the agent learns from its past jobs, for example which sellers
                 share a phone. Off: it gets no lessons found in past jobs. Default true.
+            lessons_require_confirm (bool | Unset): Whether lessons the agent learns from feedback will wait for a person to
+                confirm them before the agent uses them; it has no effect yet. Only an organization admin, or an API key an
+                admin created, can change it. Default false.
      """
 
     name: str | Unset = UNSET
     disable_cache: bool | Unset = UNSET
     cache_failed_jobs: bool | Unset = UNSET
     learn_from_past_jobs: bool | Unset = UNSET
+    lessons_require_confirm: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -50,6 +54,8 @@ class BaseAgentUpdateRequest:
 
         learn_from_past_jobs = self.learn_from_past_jobs
 
+        lessons_require_confirm = self.lessons_require_confirm
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -63,6 +69,8 @@ class BaseAgentUpdateRequest:
             field_dict["cache_failed_jobs"] = cache_failed_jobs
         if learn_from_past_jobs is not UNSET:
             field_dict["learn_from_past_jobs"] = learn_from_past_jobs
+        if lessons_require_confirm is not UNSET:
+            field_dict["lessons_require_confirm"] = lessons_require_confirm
 
         return field_dict
 
@@ -79,11 +87,14 @@ class BaseAgentUpdateRequest:
 
         learn_from_past_jobs = d.pop("learn_from_past_jobs", UNSET)
 
+        lessons_require_confirm = d.pop("lessons_require_confirm", UNSET)
+
         base_agent_update_request = cls(
             name=name,
             disable_cache=disable_cache,
             cache_failed_jobs=cache_failed_jobs,
             learn_from_past_jobs=learn_from_past_jobs,
+            lessons_require_confirm=lessons_require_confirm,
         )
 
 

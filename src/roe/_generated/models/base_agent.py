@@ -39,6 +39,9 @@ class BaseAgent:
             cache_failed_jobs (bool): Whether to cache failed jobs for this agent.
             learn_from_past_jobs (bool): Whether the agent learns from its past jobs, for example which sellers share a
                 phone. Off: it gets no lessons found in past jobs. Default true.
+            lessons_require_confirm (bool): Whether lessons the agent learns from feedback will wait for a person to confirm
+                them before the agent uses them; it has no effect yet. Only an organization admin, or an API key an admin
+                created, can change it. Default false.
             organization_id (UUID): Organization ID that owns this agent.
             engine_class_id (str):
             current_version_id (UUID): UUID of the current agent version.
@@ -59,6 +62,7 @@ class BaseAgent:
     disable_cache: bool
     cache_failed_jobs: bool
     learn_from_past_jobs: bool
+    lessons_require_confirm: bool
     organization_id: UUID
     engine_class_id: str
     current_version_id: UUID
@@ -90,6 +94,8 @@ class BaseAgent:
         cache_failed_jobs = self.cache_failed_jobs
 
         learn_from_past_jobs = self.learn_from_past_jobs
+
+        lessons_require_confirm = self.lessons_require_confirm
 
         organization_id = str(self.organization_id)
 
@@ -140,6 +146,7 @@ class BaseAgent:
             "disable_cache": disable_cache,
             "cache_failed_jobs": cache_failed_jobs,
             "learn_from_past_jobs": learn_from_past_jobs,
+            "lessons_require_confirm": lessons_require_confirm,
             "organization_id": organization_id,
             "engine_class_id": engine_class_id,
             "current_version_id": current_version_id,
@@ -183,6 +190,8 @@ class BaseAgent:
         cache_failed_jobs = d.pop("cache_failed_jobs")
 
         learn_from_past_jobs = d.pop("learn_from_past_jobs")
+
+        lessons_require_confirm = d.pop("lessons_require_confirm")
 
         organization_id = UUID(d.pop("organization_id"))
 
@@ -280,6 +289,7 @@ class BaseAgent:
             disable_cache=disable_cache,
             cache_failed_jobs=cache_failed_jobs,
             learn_from_past_jobs=learn_from_past_jobs,
+            lessons_require_confirm=lessons_require_confirm,
             organization_id=organization_id,
             engine_class_id=engine_class_id,
             current_version_id=current_version_id,
