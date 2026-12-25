@@ -32,12 +32,15 @@ class TestConnection:
             message (str):
             tested_at (datetime.datetime):
             checks (ConnectionAuthenticationChecks | Unset):
+            proves_credentials (bool | Unset): False when a pass shows only that the service answered, not that the
+                credentials work. True when there are none to check.
      """
 
     success: bool
     message: str
     tested_at: datetime.datetime
     checks: ConnectionAuthenticationChecks | Unset = UNSET
+    proves_credentials: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -56,6 +59,8 @@ class TestConnection:
         if not isinstance(self.checks, Unset):
             checks = self.checks.to_dict()
 
+        proves_credentials = self.proves_credentials
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -66,6 +71,8 @@ class TestConnection:
         })
         if checks is not UNSET:
             field_dict["checks"] = checks
+        if proves_credentials is not UNSET:
+            field_dict["proves_credentials"] = proves_credentials
 
         return field_dict
 
@@ -94,11 +101,14 @@ class TestConnection:
 
 
 
+        proves_credentials = d.pop("proves_credentials", UNSET)
+
         test_connection = cls(
             success=success,
             message=message,
             tested_at=tested_at,
             checks=checks,
+            proves_credentials=proves_credentials,
         )
 
 
