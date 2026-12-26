@@ -305,6 +305,7 @@ result = client.agents.update(
     disable_cache=True,  # optional
     cache_failed_jobs=True,  # optional
     learn_from_past_jobs=True,  # optional
+    lessons_require_confirm=True,  # optional
 )
 ```
 
@@ -323,6 +324,7 @@ result = client.agents.replace(
     disable_cache=True,  # optional
     cache_failed_jobs=True,  # optional
     learn_from_past_jobs=True,  # optional
+    lessons_require_confirm=True,  # optional
 )
 ```
 

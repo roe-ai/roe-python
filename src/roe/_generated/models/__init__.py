@@ -105,6 +105,7 @@ from .duplicate_connection_existing import DuplicateConnectionExisting
 from .duplicate_connection_response import DuplicateConnectionResponse
 from .edit_fields_step import EditFieldsStep
 from .edit_fields_step_fields import EditFieldsStepFields
+from .entity_type_enum import EntityTypeEnum
 from .error_detail_response import ErrorDetailResponse
 from .for_each_block import ForEachBlock
 from .gate_kind import GateKind
@@ -215,6 +216,8 @@ from .upload_table_response_400_type_1 import UploadTableResponse400Type1
 from .upload_table_response_400_type_2 import UploadTableResponse400Type2
 from .user import User
 from .user_info import UserInfo
+from .website_sign_in import WebsiteSignIn
+from .website_sign_in_status_enum import WebsiteSignInStatusEnum
 from .workflow import Workflow
 from .workflow_create_request import WorkflowCreateRequest
 from .workflow_definition import WorkflowDefinition
@@ -356,6 +359,7 @@ __all__ = (
     "DuplicateConnectionResponse",
     "EditFieldsStep",
     "EditFieldsStepFields",
+    "EntityTypeEnum",
     "ErrorDetailResponse",
     "ForEachBlock",
     "GateKind",
@@ -466,6 +470,8 @@ __all__ = (
     "UploadTableResponse400Type2",
     "User",
     "UserInfo",
+    "WebsiteSignIn",
+    "WebsiteSignInStatusEnum",
     "Workflow",
     "WorkflowCreateRequest",
     "WorkflowDefinition",

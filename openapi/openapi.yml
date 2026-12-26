@@ -1288,6 +1288,7 @@ paths:
         schema:
           type: boolean
         description: Set true to receive a Content-Disposition attachment header.
+          Files that browsers can't open safely, and PDFs, always have one.
       - in: path
         name: resource_id
         schema:
@@ -1305,8 +1306,9 @@ paths:
               schema:
                 type: string
                 format: binary
-          description: File bytes. The actual Content-Type matches the stored file
-            (image, html, video, ...).
+          description: File bytes. The Content-Type is the stored file's (image, html,
+            video, ...), or text/plain or application/octet-stream for a type that
+            browsers can't open safely.
         '206':
           content:
             application/octet-stream:
@@ -5115,6 +5117,24 @@ components:
         accepts_multiple_files:
           type: boolean
           description: Whether this input accepts multiple files
+        entity_type:
+          description: |-
+            The kind of entity this input identifies, from one list for every agent, so lessons about the same merchant or phone are found by its ID. Null: the input identifies no entity. Left out while undecided: on engines that support memory, a model guesses it in the background shortly after the agent or version is created.
+
+            * `merchant` - merchant
+            * `customer` - customer
+            * `company` - company
+            * `person` - person
+            * `phone` - phone
+            * `email` - email
+            * `domain` - domain
+            * `address` - address
+            * `payment_method` - payment_method
+            * `device` - device
+            * `ip_address` - ip_address
+          oneOf:
+          - $ref: '#/components/schemas/EntityTypeEnum'
+          - type: 'null'
       required:
       - data_type
       - description
@@ -5658,7 +5678,9 @@ components:
           description: List of input definitions for this agent version. Engines with
             fixed job inputs (the policy-aware investigation engines) accept only
             the keys they declare; any additional key is rejected. Per-case detail
-            belongs inside the value of an accepted field, which is free text.
+            belongs inside the value of an accepted field, which is free text. Each
+            may carry an entity_type (see AgentInputDefinition); left out, Roe marks
+            it in the background on engines that support memory.
         engine_config:
           description: Engine configuration as a dictionary of string key-value pairs.
         post_actions:
@@ -5793,6 +5815,13 @@ components:
           description: 'Whether the agent learns from its past jobs, for example which
             sellers share a phone. Off: it gets no lessons found in past jobs. Default
             true.'
+        lessons_require_confirm:
+          type: boolean
+          readOnly: true
+          description: Whether lessons the agent learns from feedback will wait for
+            a person to confirm them before the agent uses them; it has no effect
+            yet. Only an organization admin, or an API key an admin created, can change
+            it. Default false.
         organization_id:
           type: string
           format: uuid
@@ -5844,6 +5873,7 @@ components:
       - id
       - job_count
       - learn_from_past_jobs
+      - lessons_require_confirm
       - most_recent_job
       - name
       - organization_id
@@ -5879,7 +5909,9 @@ components:
           description: Input definitions for the first version. Engines with fixed
             job inputs (the policy-aware investigation engines) accept only the keys
             they declare; any additional key is rejected. Per-case detail belongs
-            inside the value of an accepted field, which is free text.
+            inside the value of an accepted field, which is free text. Each may carry
+            an entity_type (see AgentInputDefinition); left out, Roe marks it in the
+            background on engines that support memory.
         engine_config:
           description: Engine configuration for the first version.
       required:
@@ -5904,6 +5936,12 @@ components:
           description: 'Whether the agent learns from its past jobs, for example which
             sellers share a phone. Off: it gets no lessons found in past jobs. Default
             true.'
+        lessons_require_confirm:
+          type: boolean
+          description: Whether lessons the agent learns from feedback will wait for
+            a person to confirm them before the agent uses them; it has no effect
+            yet. Only an organization admin, or an API key an admin created, can change
+            it. Default false.
     ColorEnum:
       enum:
       - blue
@@ -5949,7 +5987,7 @@ components:
         Serializer for Connection model.
         Returns:
         - config: Non-sensitive config from DB
-        - auth_config: Manual credentials, or safe metadata for managed Zendesk OAuth
+        - auth_config: Public auth metadata and *_configured indicators (never secrets)
       properties:
         id:
           type: string
@@ -5999,12 +6037,39 @@ components:
           - 'null'
           format: date-time
           readOnly: true
+        website_sign_in:
+          oneOf:
+          - $ref: '#/components/schemas/WebsiteSignIn'
+          - type: 'null'
+          readOnly: true
+          description: The sign-in Roe keeps for a connection that signs in to the
+            vendor's website; null for other connections.
         status:
           $ref: '#/components/schemas/StatusEnum'
         health:
           allOf:
           - $ref: '#/components/schemas/HealthEnum'
           readOnly: true
+        apis_going_away:
+          type: integer
+          readOnly: true
+          description: How many of its APIs that are on the vendor says are going
+            away. Turning one off ends its notice.
+        apis_broken:
+          type: integer
+          readOnly: true
+          description: How many of its APIs that are on fail when agents use them,
+            with no stand-in answering for them.
+        apis_on_stand_in:
+          type: integer
+          readOnly: true
+          description: How many of its hand-coded reads that are on are broken, with
+            a stand-in from the vendor's spec answering for them.
+        apis_used:
+          type: boolean
+          readOnly: true
+          description: Whether agents have used any of its APIs that are on, so their
+            health says more than a check of the connection that never ran.
         last_verified_at:
           type:
           - string
@@ -6031,6 +6096,22 @@ components:
           type: boolean
         lifecycle:
           $ref: '#/components/schemas/LifecycleEnum'
+        discovery_run:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          readOnly: true
+          description: The discovery run that found the way the connection signs in,
+            or null when it signs in another way.
+        apis_discovery_run:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          readOnly: true
+          description: The discovery run the connection's APIs last came from, or
+            null when Roe didn't discover them.
         created_at:
           type: string
           format: date-time
@@ -6041,6 +6122,11 @@ components:
           readOnly: true
       required:
       - account_label
+      - apis_broken
+      - apis_discovery_run
+      - apis_going_away
+      - apis_on_stand_in
+      - apis_used
       - auth_config
       - browser_session_expires_at
       - connector_display_name
@@ -6048,6 +6134,7 @@ components:
       - created_at
       - credentials_configured
       - credentials_expire_at
+      - discovery_run
       - dynamic_input_test_disabled_reason
       - dynamic_inputs
       - health
@@ -6059,6 +6146,7 @@ components:
       - user
       - vendor_logo_url
       - vendor_name
+      - website_sign_in
     ConnectionAuthenticationCheck:
       type: object
       properties:
@@ -6148,6 +6236,26 @@ components:
           allOf:
           - $ref: '#/components/schemas/HealthEnum'
           readOnly: true
+        apis_going_away:
+          type: integer
+          readOnly: true
+          description: How many of its APIs that are on the vendor says are going
+            away. Turning one off ends its notice.
+        apis_broken:
+          type: integer
+          readOnly: true
+          description: How many of its APIs that are on fail when agents use them,
+            with no stand-in answering for them.
+        apis_on_stand_in:
+          type: integer
+          readOnly: true
+          description: How many of its hand-coded reads that are on are broken, with
+            a stand-in from the vendor's spec answering for them.
+        apis_used:
+          type: boolean
+          readOnly: true
+          description: Whether agents have used any of its APIs that are on, so their
+            health says more than a check of the connection that never ran.
         last_verified_at:
           type:
           - string
@@ -6186,6 +6294,10 @@ components:
           readOnly: true
       required:
       - account_label
+      - apis_broken
+      - apis_going_away
+      - apis_on_stand_in
+      - apis_used
       - connector_display_name
       - connector_type
       - created_at
@@ -6772,6 +6884,32 @@ components:
       - id
       - fields
       type: object
+    EntityTypeEnum:
+      enum:
+      - merchant
+      - customer
+      - company
+      - person
+      - phone
+      - email
+      - domain
+      - address
+      - payment_method
+      - device
+      - ip_address
+      type: string
+      description: |-
+        * `merchant` - merchant
+        * `customer` - customer
+        * `company` - company
+        * `person` - person
+        * `phone` - phone
+        * `email` - email
+        * `domain` - domain
+        * `address` - address
+        * `payment_method` - payment_method
+        * `device` - device
+        * `ip_address` - ip_address
     ErrorDetailResponse:
       type: object
       description: 'DRF default error body: NotFound, PermissionDenied, Http404, etc.'
@@ -6931,6 +7069,7 @@ components:
     HealthEnum:
       enum:
       - connecting
+      - sign_in_required
       - expired
       - needs_attention
       - failed
@@ -6939,6 +7078,7 @@ components:
       type: string
       description: |-
         * `connecting` - Connecting
+        * `sign_in_required` - Sign-in required
         * `expired` - Expired
         * `needs_attention` - Needs attention
         * `failed` - Failed
@@ -7638,6 +7778,12 @@ components:
           description: 'Whether the agent learns from its past jobs, for example which
             sellers share a phone. Off: it gets no lessons found in past jobs. Default
             true.'
+        lessons_require_confirm:
+          type: boolean
+          description: Whether lessons the agent learns from feedback will wait for
+            a person to confirm them before the agent uses them; it has no effect
+            yet. Only an organization admin, or an API key an admin created, can change
+            it. Default false.
     PatchedUpdateConnectionRequest:
       type: object
       description: |-
@@ -8596,6 +8742,10 @@ components:
           format: date-time
         checks:
           $ref: '#/components/schemas/ConnectionAuthenticationChecks'
+        proves_credentials:
+          type: boolean
+          description: False when a pass shows only that the service answered, not
+            that the credentials work. True when there are none to check.
       required:
       - message
       - success
@@ -8826,6 +8976,39 @@ components:
       - display_name
       - email
       - id
+    WebsiteSignIn:
+      type: object
+      properties:
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WebsiteSignInStatusEnum'
+          description: |-
+            needs_person when Roe can't sign back in on its own.
+
+            * `ready` - Ready
+            * `signing_in` - Signing in
+            * `signed_out` - Signed out
+            * `needs_person` - Needs a person
+        site:
+          type: string
+        reason:
+          type: string
+      required:
+      - reason
+      - site
+      - status
+    WebsiteSignInStatusEnum:
+      enum:
+      - ready
+      - signing_in
+      - signed_out
+      - needs_person
+      type: string
+      description: |-
+        * `ready` - Ready
+        * `signing_in` - Signing in
+        * `signed_out` - Signed out
+        * `needs_person` - Needs a person
     Workflow:
       type: object
       properties:

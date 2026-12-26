@@ -19,6 +19,7 @@ import datetime
 if TYPE_CHECKING:
   from ..models.connection_auth_config import ConnectionAuthConfig
   from ..models.connection_dynamic_inputs import ConnectionDynamicInputs
+  from ..models.website_sign_in import WebsiteSignIn
 
 
 
@@ -33,7 +34,7 @@ class Connection:
     """ Serializer for Connection model.
     Returns:
     - config: Non-sensitive config from DB
-    - auth_config: Manual credentials, or safe metadata for managed Zendesk OAuth
+    - auth_config: Public auth metadata and *_configured indicators (never secrets)
 
         Attributes:
             id (UUID):
@@ -47,17 +48,32 @@ class Connection:
             dynamic_input_test_disabled_reason (None | str):
             auth_config (ConnectionAuthConfig):
             browser_session_expires_at (datetime.datetime | None):
+            website_sign_in (None | WebsiteSignIn): The sign-in Roe keeps for a connection that signs in to the vendor's
+                website; null for other connections.
             health (HealthEnum): * `connecting` - Connecting
+                * `sign_in_required` - Sign-in required
                 * `expired` - Expired
                 * `needs_attention` - Needs attention
                 * `failed` - Failed
                 * `connected` - Connected
                 * `unknown` - Unknown
+            apis_going_away (int): How many of its APIs that are on the vendor says are going away. Turning one off ends its
+                notice.
+            apis_broken (int): How many of its APIs that are on fail when agents use them, with no stand-in answering for
+                them.
+            apis_on_stand_in (int): How many of its hand-coded reads that are on are broken, with a stand-in from the
+                vendor's spec answering for them.
+            apis_used (bool): Whether agents have used any of its APIs that are on, so their health says more than a check
+                of the connection that never ran.
             last_verified_at (datetime.datetime | None):
             credentials_expire_at (datetime.datetime | None):
             account_label (str):
             vendor_name (str):
             vendor_logo_url (str):
+            discovery_run (None | UUID): The discovery run that found the way the connection signs in, or null when it signs
+                in another way.
+            apis_discovery_run (None | UUID): The discovery run the connection's APIs last came from, or null when Roe
+                didn't discover them.
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
             description (str | Unset):
@@ -81,12 +97,19 @@ class Connection:
     dynamic_input_test_disabled_reason: None | str
     auth_config: ConnectionAuthConfig
     browser_session_expires_at: datetime.datetime | None
+    website_sign_in: None | WebsiteSignIn
     health: HealthEnum
+    apis_going_away: int
+    apis_broken: int
+    apis_on_stand_in: int
+    apis_used: bool
     last_verified_at: datetime.datetime | None
     credentials_expire_at: datetime.datetime | None
     account_label: str
     vendor_name: str
     vendor_logo_url: str
+    discovery_run: None | UUID
+    apis_discovery_run: None | UUID
     created_at: datetime.datetime
     updated_at: datetime.datetime
     description: str | Unset = UNSET
@@ -103,6 +126,7 @@ class Connection:
     def to_dict(self) -> dict[str, Any]:
         from ..models.connection_auth_config import ConnectionAuthConfig # noqa: PLC0415
         from ..models.connection_dynamic_inputs import ConnectionDynamicInputs # noqa: PLC0415
+        from ..models.website_sign_in import WebsiteSignIn # noqa: PLC0415
         id = str(self.id)
 
         user: int | None
@@ -131,7 +155,21 @@ class Connection:
         else:
             browser_session_expires_at = self.browser_session_expires_at
 
+        website_sign_in: dict[str, Any] | None
+        if isinstance(self.website_sign_in, WebsiteSignIn):
+            website_sign_in = self.website_sign_in.to_dict()
+        else:
+            website_sign_in = self.website_sign_in
+
         health = self.health.value
+
+        apis_going_away = self.apis_going_away
+
+        apis_broken = self.apis_broken
+
+        apis_on_stand_in = self.apis_on_stand_in
+
+        apis_used = self.apis_used
 
         last_verified_at: None | str
         if isinstance(self.last_verified_at, datetime.datetime):
@@ -150,6 +188,18 @@ class Connection:
         vendor_name = self.vendor_name
 
         vendor_logo_url = self.vendor_logo_url
+
+        discovery_run: None | str
+        if isinstance(self.discovery_run, UUID):
+            discovery_run = str(self.discovery_run)
+        else:
+            discovery_run = self.discovery_run
+
+        apis_discovery_run: None | str
+        if isinstance(self.apis_discovery_run, UUID):
+            apis_discovery_run = str(self.apis_discovery_run)
+        else:
+            apis_discovery_run = self.apis_discovery_run
 
         created_at = self.created_at.isoformat()
 
@@ -186,12 +236,19 @@ class Connection:
             "dynamic_input_test_disabled_reason": dynamic_input_test_disabled_reason,
             "auth_config": auth_config,
             "browser_session_expires_at": browser_session_expires_at,
+            "website_sign_in": website_sign_in,
             "health": health,
+            "apis_going_away": apis_going_away,
+            "apis_broken": apis_broken,
+            "apis_on_stand_in": apis_on_stand_in,
+            "apis_used": apis_used,
             "last_verified_at": last_verified_at,
             "credentials_expire_at": credentials_expire_at,
             "account_label": account_label,
             "vendor_name": vendor_name,
             "vendor_logo_url": vendor_logo_url,
+            "discovery_run": discovery_run,
+            "apis_discovery_run": apis_discovery_run,
             "created_at": created_at,
             "updated_at": updated_at,
         })
@@ -214,6 +271,7 @@ class Connection:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.connection_auth_config import ConnectionAuthConfig # noqa: PLC0415
         from ..models.connection_dynamic_inputs import ConnectionDynamicInputs # noqa: PLC0415
+        from ..models.website_sign_in import WebsiteSignIn # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
 
@@ -277,10 +335,36 @@ class Connection:
         browser_session_expires_at = _parse_browser_session_expires_at(d.pop("browser_session_expires_at"))
 
 
+        def _parse_website_sign_in(data: object) -> None | WebsiteSignIn:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                website_sign_in_type_0 = WebsiteSignIn.from_dict(data)
+
+
+
+                return website_sign_in_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | WebsiteSignIn, data)
+
+        website_sign_in = _parse_website_sign_in(d.pop("website_sign_in"))
+
+
         health = HealthEnum(d.pop("health"))
 
 
 
+
+        apis_going_away = d.pop("apis_going_away")
+
+        apis_broken = d.pop("apis_broken")
+
+        apis_on_stand_in = d.pop("apis_on_stand_in")
+
+        apis_used = d.pop("apis_used")
 
         def _parse_last_verified_at(data: object) -> datetime.datetime | None:
             if data is None:
@@ -323,6 +407,42 @@ class Connection:
         vendor_name = d.pop("vendor_name")
 
         vendor_logo_url = d.pop("vendor_logo_url")
+
+        def _parse_discovery_run(data: object) -> None | UUID:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                discovery_run_type_0 = UUID(data)
+
+
+
+                return discovery_run_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UUID, data)
+
+        discovery_run = _parse_discovery_run(d.pop("discovery_run"))
+
+
+        def _parse_apis_discovery_run(data: object) -> None | UUID:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                apis_discovery_run_type_0 = UUID(data)
+
+
+
+                return apis_discovery_run_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UUID, data)
+
+        apis_discovery_run = _parse_apis_discovery_run(d.pop("apis_discovery_run"))
+
 
         created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
@@ -372,12 +492,19 @@ class Connection:
             dynamic_input_test_disabled_reason=dynamic_input_test_disabled_reason,
             auth_config=auth_config,
             browser_session_expires_at=browser_session_expires_at,
+            website_sign_in=website_sign_in,
             health=health,
+            apis_going_away=apis_going_away,
+            apis_broken=apis_broken,
+            apis_on_stand_in=apis_on_stand_in,
+            apis_used=apis_used,
             last_verified_at=last_verified_at,
             credentials_expire_at=credentials_expire_at,
             account_label=account_label,
             vendor_name=vendor_name,
             vendor_logo_url=vendor_logo_url,
+            discovery_run=discovery_run,
+            apis_discovery_run=apis_discovery_run,
             created_at=created_at,
             updated_at=updated_at,
             description=description,

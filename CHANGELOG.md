@@ -2,9 +2,38 @@
 
 ## Unreleased
 
+## 1.1.30
+
+Built from roe-main release `1-1-12`.
+
 ### Changed
 
 - The SDK now requires Python 3.11 or newer. Python 3.10 reached end of life in October 2026, and 1.1.29 is the last release that runs on it.
+
+### Added
+
+- New optional parameter `lessons_require_confirm` (`bool | None`) on `client.agents.replace(...)`.
+- New optional parameter `lessons_require_confirm` (`bool | None`) on `client.agents.update(...)`.
+- Model `EntityTypeEnum`.
+- Model `WebsiteSignIn`.
+- Model `WebsiteSignInStatusEnum`.
+- Optional field `entity_type` on `AgentInputDefinition`.
+- Required field `lessons_require_confirm` on `BaseAgent`.
+- Optional field `lessons_require_confirm` on `BaseAgentUpdateRequest`.
+- Required field `apis_broken` on `Connection`.
+- Required field `apis_discovery_run` on `Connection`.
+- Required field `apis_going_away` on `Connection`.
+- Required field `apis_on_stand_in` on `Connection`.
+- Required field `apis_used` on `Connection`.
+- Required field `discovery_run` on `Connection`.
+- Required field `website_sign_in` on `Connection`.
+- Required field `apis_broken` on `ConnectionList`.
+- Required field `apis_going_away` on `ConnectionList`.
+- Required field `apis_on_stand_in` on `ConnectionList`.
+- Required field `apis_used` on `ConnectionList`.
+- Value `sign_in_required` on enum `HealthEnum`.
+- Optional field `lessons_require_confirm` on `PatchedBaseAgentUpdateRequest`.
+- Optional field `proves_credentials` on `TestConnection`.
 
 ## 1.1.29
 
